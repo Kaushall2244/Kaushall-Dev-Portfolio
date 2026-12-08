@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Magnetic from "../ui/Magnetic";
 import { useTheme } from "./ThemeProvider";
 
@@ -23,6 +23,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const isDark = theme === "dark";
 
@@ -35,81 +36,135 @@ export default function Navbar() {
   return (
     <motion.nav
       aria-label="Primary Navigation"
-      className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 select-none pointer-events-auto"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className="fixed top-4 left-0 right-0 z-50 flex flex-col items-center px-4 select-none pointer-events-none"
     >
+      {/* Desktop & Mobile Floating Dock */}
       <motion.div
         layout
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         animate={{
-          padding: isCollapsed ? "6px 14px" : "8px 18px",
-          scale: isCollapsed ? 0.96 : 1,
+          padding: isCollapsed ? "8px 14px" : "10px 16px",
+          scale: isCollapsed ? 0.97 : 1,
         }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className={`flex items-center gap-2 backdrop-blur-2xl rounded-xl transition-all duration-500 border shadow-xl ${
+        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+        className={`pointer-events-auto flex items-center justify-between md:justify-center gap-2 backdrop-blur-2xl rounded-2xl transition-all duration-300 border ${
           isDark
-            ? "bg-[#090b14]/90 border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.7)]"
-            : "bg-white/90 border-black/10 shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+            ? "bg-[#171717]/92 border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)]"
+            : "bg-white/92 border-[#171717]/12 shadow-[0_14px_38px_rgba(23,23,23,0.08)]"
         }`}
       >
-        {/* Brand / Logo */}
-        <Link href="/#home" className="font-bold text-foreground tracking-tight px-2.5 whitespace-nowrap flex items-center gap-2 text-sm">
-          <span className={`w-2 h-2 rounded-full ${isDark ? "bg-[#ffe880]" : "bg-[#bf0039]"}`} />
-          <span>KAUSHALL</span>
+        {/* Brand Monogram */}
+        <Link
+          href="/#home"
+          className="font-bold text-foreground tracking-tight px-1.5 whitespace-nowrap flex items-center gap-2 text-sm"
+        >
+          <span className="w-6 h-6 rounded-lg bg-[#171717] dark:bg-[#FFF21A] text-[#FFF21A] dark:text-[#171717] flex items-center justify-center font-display font-black text-xs shadow-sm">
+            K
+          </span>
+          <span className="font-display font-black tracking-tight">KAUSHALL</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#A66BFF]" />
         </Link>
 
-        {/* Collapsible Nav Links */}
+        {/* Desktop Nav Links */}
         <motion.div
           animate={{
             opacity: isCollapsed ? 0 : 1,
             width: isCollapsed ? 0 : "auto",
-            overflow: "hidden",
           }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="flex items-center gap-1"
+          transition={{ duration: 0.28, ease: "easeInOut" }}
+          style={{ overflow: isCollapsed ? "hidden" : "visible" }}
+          className="hidden md:flex items-center gap-1 py-1"
         >
           {NAV_ITEMS.map((item) => (
-            <Magnetic key={item.label} range={30} actionFactor={0.2}>
+            <Magnetic key={item.label} range={20} actionFactor={0.1}>
               <Link
                 href={item.href}
                 onMouseEnter={() => setHoveredLink(item.label)}
                 onMouseLeave={() => setHoveredLink(null)}
-                className={`relative px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors duration-300 z-10 whitespace-nowrap ${
+                className={`relative inline-flex items-center justify-center px-3.5 py-2 text-xs lg:text-sm font-semibold transition-colors duration-200 z-10 whitespace-nowrap rounded-xl ${
                   hoveredLink === item.label
-                    ? isDark ? "text-white" : "text-black font-bold"
-                    : isDark ? "text-white/70 hover:text-white" : "text-slate-600 hover:text-slate-950"
+                    ? "text-[#171717]"
+                    : isDark
+                    ? "text-white/75 hover:text-white"
+                    : "text-[#171717]/75 hover:text-[#171717]"
                 }`}
               >
                 {hoveredLink === item.label && (
                   <motion.div
                     layoutId="nav-pill"
-                    className={`absolute inset-0 rounded-lg ${
-                      isDark ? "bg-white/10 border border-white/10" : "bg-black/5 border border-black/5"
-                    }`}
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                    className="absolute inset-0 rounded-xl bg-[#FFF21A] shadow-sm"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                   />
                 )}
-                <span className="relative z-10">{item.label}</span>
+                <span className="relative z-10 leading-none">{item.label}</span>
               </Link>
             </Magnetic>
           ))}
         </motion.div>
 
-        {/* Action CTA Button */}
-        <Magnetic range={40} actionFactor={0.25}>
-          <Link
-            href="/#contact"
-            className={`ml-1 flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 whitespace-nowrap shadow-sm ${
+        {/* Action CTA + Mobile Hamburger */}
+        <div className="flex items-center gap-1.5">
+          <Magnetic range={36} actionFactor={0.2}>
+            <Link
+              href="/#contact"
+              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-300 whitespace-nowrap bg-[#171717] text-white hover:bg-[#A66BFF] hover:text-white dark:bg-[#FFF21A] dark:text-[#171717] dark:hover:bg-[#A66BFF] dark:hover:text-white shadow-sm"
+            >
+              <span>Let&apos;s Connect</span>
+              <ArrowUpRight size={13} className="text-[#FFF21A] dark:text-[#171717]" />
+            </Link>
+          </Magnetic>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="md:hidden p-2 rounded-xl border border-[#171717]/10 dark:border-white/15 bg-[#171717]/5 dark:bg-white/5 text-foreground hover:border-[#A66BFF] transition-colors"
+          >
+            {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+          </button>
+        </div>
+      </motion.div>
+
+      {/* Mobile Dropdown Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className={`pointer-events-auto md:hidden mt-2 w-full max-w-xs rounded-2xl border p-3 backdrop-blur-2xl shadow-2xl ${
               isDark
-                ? "bg-[#ffe880] text-black hover:bg-white"
-                : "bg-[#bf0039] text-white hover:bg-black"
+                ? "bg-[#171717]/95 border-white/15"
+                : "bg-white/95 border-[#171717]/12"
             }`}
           >
-            <span>Let&apos;s Connect</span>
-            <ArrowUpRight size={13} />
-          </Link>
-        </Magnetic>
-      </motion.div>
+            <div className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-foreground/85 hover:bg-[#FFF21A] hover:text-[#171717] transition-colors"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={13} className="opacity-50" />
+                </Link>
+              ))}
+              <Link
+                href="/#contact"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#171717] text-[#FFF21A] dark:bg-[#FFF21A] dark:text-[#171717]"
+              >
+                <span>Let&apos;s Connect</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 }

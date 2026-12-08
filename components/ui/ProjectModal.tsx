@@ -73,7 +73,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <button
                 onClick={onClose}
                 data-cursor-text="CLOSE"
-                className="p-3 rounded-full border transition-all duration-300 bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/15 text-foreground/70 hover:text-foreground hover:border-[#bf0039] dark:hover:border-[#ffe880]"
+                className="p-3 rounded-full border transition-all duration-300 bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/15 text-foreground/70 hover:text-foreground hover:border-[#A66BFF] dark:hover:border-[#FFF21A]"
               >
                 <X size={18} />
               </button>
@@ -83,14 +83,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Modal Header */}
           <div className="flex flex-col gap-3 pr-14">
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="px-3.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border border-[#bf0039]/40 bg-[#bf0039]/20 text-[#bf0039] dark:text-[#ffe880]">
+              <span className="px-3.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border border-[#171717]/15 bg-[#FFF21A] text-[#171717]">
                 {project.category}
               </span>
               <span className="font-mono text-xs text-foreground/40">
                 {"// "} {project.year}
               </span>
-              <span className="flex items-center gap-1.5 text-xs font-mono font-semibold text-[#bf0039] dark:text-[#ffe880]">
-                <span className="w-2 h-2 rounded-full animate-pulse bg-[#bf0039]" />
+              <span className="flex items-center gap-1.5 text-xs font-mono font-semibold text-[#6E34D9] dark:text-[#A66BFF]">
+                <span className="w-2 h-2 rounded-full animate-pulse bg-[#A66BFF]" />
                 {project.status}
               </span>
             </div>
@@ -118,7 +118,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   onClick={() => setActiveTab(tab.id as typeof activeTab)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all duration-300 ${
                     active
-                      ? "bg-[#ffe880] text-black font-extrabold shadow-md"
+                      ? "bg-[#FFF21A] text-[#171717] font-extrabold shadow-md"
                       : "text-foreground/60 hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5"
                   }`}
                 >
@@ -138,7 +138,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="flex flex-col gap-6"
               >
                 <div className="p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-md">
-                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#bf0039] mb-2">
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#6E34D9] dark:text-[#A66BFF] mb-2">
                     Project Story & Inspiration
                   </h4>
                   <p className="text-base text-foreground/80 leading-relaxed">
@@ -148,7 +148,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-5 rounded-2xl border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]">
-                    <span className="font-mono text-[10px] text-[#bf0039] uppercase tracking-widest block font-bold">
+                    <span className="font-mono text-[10px] text-[#6E34D9] dark:text-[#A66BFF] uppercase tracking-widest block font-bold">
                       My Role
                     </span>
                     <span className="text-sm font-bold text-foreground mt-1 block">
@@ -156,7 +156,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </span>
                   </div>
                   <div className="p-5 rounded-2xl border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]">
-                    <span className="font-mono text-[10px] text-[#bf0039] uppercase tracking-widest block font-bold">
+                    <span className="font-mono text-[10px] text-[#6E34D9] dark:text-[#A66BFF] uppercase tracking-widest block font-bold">
                       Tagline
                     </span>
                     <span className="text-sm font-medium text-foreground/80 mt-1 block">
@@ -176,9 +176,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.features.map((feat, idx) => (
                   <div
                     key={idx}
-                    className="p-5 rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] flex items-start gap-3 hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 transition-colors duration-300"
+                    className="p-5 rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] flex items-start gap-3 hover:border-[#A66BFF] dark:hover:border-[#FFF21A]/50 transition-colors duration-300"
                   >
-                    <div className="p-2 rounded-lg bg-[#bf0039]/20 text-[#bf0039] dark:text-[#ffe880] mt-0.5 border border-[#bf0039]/40">
+                    <div className="p-2 rounded-lg bg-[#A66BFF]/15 text-[#6E34D9] dark:text-[#A66BFF] mt-0.5 border border-[#A66BFF]/30">
                       <CheckCircle2 size={16} />
                     </div>
                     <span className="text-sm text-foreground/80 leading-relaxed font-medium">
@@ -196,14 +196,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="flex flex-col gap-6"
               >
                 <div className="p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02]">
-                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#bf0039] mb-4">
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#6E34D9] dark:text-[#A66BFF] mb-4">
                     Technologies & Libraries Used
                   </h4>
                   <div className="flex flex-wrap gap-2.5">
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="px-4 py-2 rounded-xl text-xs font-mono font-medium border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-foreground/80 shadow-sm hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 hover:text-[#bf0039] dark:hover:text-[#ffe880]"
+                        className="px-4 py-2 rounded-xl text-xs font-mono font-medium border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-foreground/80 shadow-sm hover:border-[#A66BFF] dark:hover:border-[#FFF21A]/50 hover:text-[#171717] dark:hover:text-[#FFF21A]"
                       >
                         {t}
                       </span>
@@ -227,9 +227,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#bf0039]/50 bg-[#bf0039]/10 text-foreground text-xs font-mono font-bold hover:border-[#bf0039] hover:bg-[#bf0039]/20 transition-all duration-300"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#A66BFF]/40 bg-[#A66BFF]/10 text-foreground text-xs font-mono font-bold hover:border-[#A66BFF] hover:bg-[#A66BFF]/20 transition-all duration-300"
                   >
-                    <Github size={15} className="text-[#bf0039]" />
+                    <Github size={15} className="text-[#A66BFF]" />
                     <span>Source Code</span>
                   </a>
                 </MagneticWrapper>
@@ -241,7 +241,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 shadow-md bg-[#ffe880] text-black hover:bg-white"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 shadow-md bg-[#FFF21A] text-[#171717] hover:bg-[#171717] hover:text-[#FFF21A]"
                   >
                     <span>Live Preview</span>
                     <ExternalLink size={14} />

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#171717"/>
+  <!-- Perspective Spatial Floor Grid -->
+  <g stroke="#A66BFF" stroke-opacity="0.35" stroke-width="1.2">
+    <path d="M120 380L260 245H540L680 380"/>
+    <path d="M210 380L305 245"/>
+    <path d="M305 380L352 245"/>
+    <path d="M400 380V245"/>
+    <path d="M495 380L448 245"/>
+    <path d="M590 380L495 245"/>
+    <path d="M225 280H575"/>
+    <path d="M180 325H620"/>
+    <path d="M120 380H680"/>
+  </g>
+  <!-- AR Anchor Nodes -->
+  <circle cx="260" cy="245" r="6" fill="#FFF21A"/>
+  <circle cx="540" cy="245" r="6" fill="#FFF21A"/>
+  <circle cx="180" cy="325" r="6" fill="#A66BFF"/>
+  <circle cx="620" cy="325" r="6" fill="#A66BFF"/>
+  <!-- 3D Isometric Furniture Wireframe / Cube -->
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Seat & Backrest -->
+    <path d="M335 125L400 92L465 125V205L400 238L335 205V125Z" fill="#A66BFF" fill-opacity="0.18" stroke="#A66BFF"/>
+    <path d="M335 190L400 223L465 190L400 157L335 190Z" fill="#FFF21A" fill-opacity="0.25" stroke="#FFF21A"/>
+    <path d="M400 157V92"/>
+    <path d="M348 212V280M452 212V280M400 238V308" stroke="#FFF21A"/>
+  </g>
+  <!-- AR Scale Pill -->
+  <rect x="288" y="38" width="224" height="36" rx="18" fill="#242424" stroke="#FFF21A" stroke-width="1.5"/>
+  <circle cx="312" cy="56" r="6" fill="#FFF21A"/>
+  <rect x="330" y="51" width="156" height="10" rx="5" fill="#FFFFFF"/>
+  <!-- Corner Viewfinder -->
+  <path d="M88 80V55H113M712 80V55H687M88 370V395H113M712 370V395H687" stroke="#A66BFF" stroke-width="3" stroke-linecap="round"/>
+</svg>

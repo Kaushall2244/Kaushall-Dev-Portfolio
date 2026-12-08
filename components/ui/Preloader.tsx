@@ -20,14 +20,11 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   const maskCircleRef = useRef<SVGCircleElement>(null);
   const rimCircleRef = useRef<SVGCircleElement>(null);
 
-  // Only run on home page
   const isHomePage = pathname === "/" || pathname === "";
 
-  // The circular iris opening from the center
   const startCenterOpening = useCallback(() => {
     const w = window.innerWidth || dimensions.width;
     const h = window.innerHeight || dimensions.height;
-    // Diagonal distance guarantees the circle covers all corners
     const maxRadius = Math.hypot(w, h);
 
     const tl = gsap.timeline({
@@ -38,24 +35,21 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       },
     });
 
-    // Step 1: Center monogram, counter & name collapse down into the center point
     if (contentRef.current) {
       tl.to(contentRef.current, {
-        scale: 0,
+        scale: 0.75,
         opacity: 0,
         duration: 0.28,
         ease: "power2.in",
       });
     }
 
-    // Step 2: The circular hole opens up and expands outward from center
-    const circleAnim = { r: 0, rimOpacity: 1 };
+    const circleAnim = { r: 0 };
     tl.to(
       circleAnim,
       {
         r: maxRadius,
-        rimOpacity: 0,
-        duration: 0.85,
+        duration: 0.8,
         ease: "power3.inOut",
         onUpdate: () => {
           if (maskCircleRef.current) {
@@ -63,18 +57,16 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           }
           if (rimCircleRef.current) {
             rimCircleRef.current.setAttribute("r", circleAnim.r.toString());
-            // Fade out the rim stroke as it nears outer corners
             const progressRatio = circleAnim.r / maxRadius;
             const op = progressRatio > 0.6 ? (1 - progressRatio) / 0.4 : 1;
             rimCircleRef.current.setAttribute("opacity", op.toString());
           }
         },
       },
-      "-=0.08"
+      "-=0.06"
     );
   }, [dimensions.width, dimensions.height, onComplete]);
 
-  // Initialize dimensions & lock body scroll
   useEffect(() => {
     setMounted(true);
     const updateDimensions = () => {
@@ -86,30 +78,29 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     updateDimensions();
     window.addEventListener("resize", updateDimensions);
 
-    // Lock body scroll while loader is active
     const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (isHomePage) {
+      document.body.style.overflow = "hidden";
+    }
 
     return () => {
       window.removeEventListener("resize", updateDimensions);
       document.body.style.overflow = originalOverflow;
     };
-  }, []);
+  }, [isHomePage]);
 
-  // Smooth numeric counter from 0 to 100 over ~1.2s
   useEffect(() => {
     if (!mounted || !isHomePage) return;
 
     const counterObj = { val: 0 };
     const tween = gsap.to(counterObj, {
       val: 100,
-      duration: 1.25,
+      duration: 1.15,
       ease: "power2.inOut",
       onUpdate: () => {
         setProgress(Math.floor(counterObj.val));
       },
       onComplete: () => {
-        // Trigger center opening transition once 100% is reached
         startCenterOpening();
       },
     });
@@ -136,9 +127,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         height: "100dvh",
       }}
     >
-      {/* ======================================================== */}
-      {/* 1. MASKED FULL-PAGE RED OVERLAY WITH EXPANDING ROUND HOLE */}
-      {/* ======================================================== */}
+      {/* Masked Carbon Dark Overlay (#171717) with Expanding Circular Iris */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none"
         width="100%"
@@ -148,59 +137,54 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       >
         <defs>
           <mask id="preloader-iris-mask">
-            {/* White base = keeps the red overlay completely solid */}
             <rect width="100%" height="100%" fill="white" />
-            {/* Black circle at center = cuts an expanding transparent hole */}
-            <circle
-              ref={maskCircleRef}
-              cx={cx}
-              cy={cy}
-              r="0"
-              fill="black"
-            />
+            <circle ref={maskCircleRef} cx={cx} cy={cy} r="0" fill="black" />
           </mask>
+          <radialGradient id="preloader-aura" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stopColor="#A66BFF" stopOpacity="0.16" />
+            <stop offset="55%" stopColor="#FFF21A" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+          </radialGradient>
         </defs>
 
-        {/* Solid Crimson Red Screen (matches brand theme #bf0039) */}
-        <rect
-          width="100%"
-          height="100%"
-          fill="#bf0039"
-          mask="url(#preloader-iris-mask)"
-        />
+        <g mask="url(#preloader-iris-mask)">
+          <rect width="100%" height="100%" fill="#171717" />
+          <rect width="100%" height="100%" fill="url(#preloader-aura)" />
+        </g>
 
-        {/* High-tech expanding rim ring at the circular edge */}
+        {/* Electric Volt Rim Ring */}
         <circle
           ref={rimCircleRef}
           cx={cx}
           cy={cy}
           r="0"
           fill="none"
-          stroke="#000000"
-          strokeWidth="3.5"
+          stroke="#FFF21A"
+          strokeWidth="4"
           opacity="0"
         />
       </svg>
 
-      {/* ======================================================== */}
-      {/* 2. CENTER CONTENT (ANIMATED MONOGRAM, STATUS & NAME)     */}
-      {/* ======================================================== */}
+      {/* Center Content */}
       <div
         ref={contentRef}
-        className="absolute inset-0 flex flex-col justify-between items-center px-6 py-10 z-10 pointer-events-none"
+        className="absolute inset-0 flex flex-col justify-between items-center px-6 py-8 sm:py-10 z-10 pointer-events-none"
       >
-        {/* Top Spacer */}
-        <div className="w-full flex justify-between items-center opacity-0">
-          <span className="text-xs">TOP</span>
+        {/* Top Telemetry Strip */}
+        <div className="w-full max-w-5xl flex justify-between items-center text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-white/55">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#FFF21A] animate-pulse" />
+            <span>PORTFOLIO // 2026</span>
+          </div>
+          <span className="text-[#A66BFF] font-bold">SYSTEM READY</span>
         </div>
 
-        {/* Centered Animated Monogram & Pulse Indicator */}
+        {/* Centered Monogram + Counter */}
         <div className="flex flex-col items-center justify-center my-auto">
-          {/* Orbital Orbit Ring + Kinetic Geometric Emblem */}
-          <div className="relative flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32">
-            {/* Spinning Dashed Radar Ring */}
+          <div className="relative flex items-center justify-center w-32 h-32 sm:w-36 sm:h-36">
+            {/* Rotating Violet Dashed Orbit */}
             <svg
-              className="absolute inset-0 w-full h-full animate-[spin_10s_linear_infinite]"
+              className="absolute inset-0 w-full h-full animate-[spin_9s_linear_infinite]"
               viewBox="0 0 100 100"
               fill="none"
             >
@@ -208,64 +192,72 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                 cx="50"
                 cy="50"
                 r="46"
-                stroke="#000000"
-                strokeWidth="1.2"
-                strokeDasharray="4 6"
-                opacity="0.35"
+                stroke="#A66BFF"
+                strokeWidth="1.5"
+                strokeDasharray="6 6"
+                opacity="0.7"
               />
             </svg>
 
-            {/* Inner Concentric Pulse Ring */}
-            <div className="absolute inset-2 rounded-full border border-black/15 animate-ping opacity-20 pointer-events-none" />
+            {/* Counter-rotating Volt Corner Arcs */}
+            <svg
+              className="absolute inset-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)] animate-[spin_14s_linear_infinite_reverse]"
+              viewBox="0 0 100 100"
+              fill="none"
+            >
+              <circle
+                cx="50"
+                cy="50"
+                r="44"
+                stroke="#FFF21A"
+                strokeWidth="1.5"
+                strokeDasharray="24 46"
+                strokeLinecap="round"
+                opacity="0.85"
+              />
+            </svg>
 
-            {/* Sharp, Italicized Forward-Slanted Monogram (Inspired by high-velocity LN/SK motorsport mark) */}
-            <div className="relative z-10 flex items-center justify-center transform hover:scale-105 transition-transform duration-300">
+            {/* Monogram Tile */}
+            <div className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#FFF21A] flex items-center justify-center shadow-[0_0_40px_rgba(255,242,26,0.28)] border-2 border-white/15">
               <svg
-                className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-sm"
+                className="w-12 h-12 sm:w-14 sm:h-14"
                 viewBox="0 0 100 100"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                {/* Left Forward-Slanted Wing (S Glyphic Angle) */}
-                <path
-                  d="M34 20L20 80H46L50 64H35L42 36H53L57 20H34Z"
-                  fill="#000000"
-                />
-                {/* Right Interlocking Diagonal Wing (K Glyphic Angle) */}
-                <path
-                  d="M60 38L77 38L63 80H47L60 38Z"
-                  fill="#000000"
-                />
-                {/* Top Corner Speed Accent */}
-                <path
-                  d="M65 20L82 20L74 34H58L65 20Z"
-                  fill="#000000"
-                />
+                <path d="M34 20L20 80H46L50 64H35L42 36H53L57 20H34Z" fill="#171717" />
+                <path d="M60 38L77 38L63 80H47L60 38Z" fill="#171717" />
+                <path d="M65 20L82 20L74 34H58L65 20Z" fill="#A66BFF" />
               </svg>
             </div>
           </div>
 
-          {/* Minimal Numeric Counter + Progress Track */}
-          <div className="mt-5 flex flex-col items-center gap-2">
-            <div className="flex items-baseline gap-1 font-mono text-xs sm:text-sm font-black text-black tracking-widest">
+          {/* Numeric Progress + Dual-Color Track */}
+          <div className="mt-7 flex flex-col items-center gap-3">
+            <div className="flex items-baseline gap-1 font-display text-3xl sm:text-4xl font-black text-white tracking-tight">
               <span>{String(progress).padStart(2, "0")}</span>
-              <span className="text-[10px] opacity-70">%</span>
+              <span className="text-sm sm:text-base font-mono text-[#FFF21A]">%</span>
             </div>
 
-            {/* Minimal High-Precision Progress Track */}
-            <div className="w-16 h-[2px] bg-black/20 rounded-full overflow-hidden">
+            <div className="w-44 h-1.5 bg-white/10 rounded-full overflow-hidden p-[1px]">
               <div
-                className="h-full bg-black rounded-full transition-all duration-75 ease-out"
-                style={{ width: `${progress}%` }}
+                className="h-full rounded-full transition-all duration-75 ease-out"
+                style={{
+                  width: `${progress}%`,
+                  background: "linear-gradient(90deg, #A66BFF 0%, #FFF21A 100%)",
+                }}
               />
             </div>
           </div>
         </div>
 
-        {/* Bottom Centered Name in Crisp Black Typography */}
-        <div className="pb-4 sm:pb-6 text-center">
-          <span className="font-mono font-black text-xs sm:text-sm tracking-[0.4em] text-black uppercase">
+        {/* Bottom Identity Label */}
+        <div className="pb-2 sm:pb-4 text-center flex flex-col items-center gap-1">
+          <span className="font-mono font-bold text-xs sm:text-sm tracking-[0.42em] text-white uppercase">
             S KAUSHALL
+          </span>
+          <span className="font-mono text-[10px] tracking-[0.2em] text-white/45 uppercase">
+            Developer &amp; Interactive Creator
           </span>
         </div>
       </div>

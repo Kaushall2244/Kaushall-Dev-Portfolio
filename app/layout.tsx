@@ -35,8 +35,8 @@ const monoFont = Geist_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#171717" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -214,11 +214,13 @@ const jsonLd = {
 const themeScript = `
   (function() {
     try {
-      var saved = localStorage.getItem('theme_mode');
-      if (saved === 'light' || saved === 'dark') {
+      var saved = localStorage.getItem('kaushall_theme_v2');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.classList.remove('light', 'dark');
         document.documentElement.classList.add(saved);
       } else {
-        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
       }
     } catch (e) {}
   })();
@@ -226,7 +228,7 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sansFont.variable} ${displayFont.variable} ${monoFont.variable} font-sans dark`} suppressHydrationWarning>
+    <html lang="en" className={`${sansFont.variable} ${displayFont.variable} ${monoFont.variable} font-sans light`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
@@ -234,19 +236,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-background text-foreground selection:bg-[#ffe880] selection:text-black overflow-x-clip transition-colors duration-500">
+      <body className="antialiased bg-background text-foreground selection:bg-[#FFF21A] selection:text-[#171717] overflow-x-clip transition-colors duration-500">
         <ThemeProvider>
           <GlobalMouseGlow />
-          
+
           {/* Layer 1: Global Background Grid System */}
           <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <div className="absolute inset-0 bg-grid-pattern opacity-25" />
-            <div className="absolute inset-0 bg-grid-glow opacity-15" />
+            <div className="absolute inset-0 bg-grid-pattern opacity-45 dark:opacity-25" />
+            <div className="absolute inset-0 bg-grid-glow opacity-35 dark:opacity-20" />
           </div>
 
           {/* Layer 2: Global Interactive Constellation Particles */}
           <ConstellationBackground />
-          
+
           <header>
             <Navbar />
             <ThemeLever />
@@ -255,7 +257,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Global Floating Layout Elements */}
           <SidebarDecorations />
 
-          {/* Layer 4: Main Content Viewport (Transparent so particles & letters shine through!) */}
+          {/* Layer 4: Main Content Viewport */}
           <main className="relative w-full min-h-screen z-10 bg-transparent">
             {children}
           </main>

@@ -5,17 +5,11 @@ import { useState, useEffect } from "react";
 import {
   Github,
   ExternalLink,
-  GitBranch,
   Star,
   GitFork,
   Code2,
-  Terminal,
   Activity,
   Search,
-  Filter,
-  Layers,
-  Sparkles,
-  BookOpen,
 } from "lucide-react";
 import TextReveal from "../ui/TextReveal";
 import MagneticWrapper from "../ui/Magnetic";
@@ -41,7 +35,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 12,
     forks: 4,
     language: "Java",
-    langColor: "#b07219",
+    langColor: "#FFF21A",
     category: "Java & Android",
     tags: ["Android Studio", "Java", "Geofencing", "SQLite"],
     url: "https://github.com/Kaushall2244/DayFlow",
@@ -53,7 +47,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 18,
     forks: 6,
     language: "Java",
-    langColor: "#b07219",
+    langColor: "#FFF21A",
     category: "Java & Android",
     tags: ["Java", "GPS Telemetry", "Geofencing", "Sensors"],
     url: "https://github.com/Kaushall2244/TrackSphere-Location-Tracker",
@@ -65,7 +59,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 24,
     forks: 8,
     language: "Java",
-    langColor: "#b07219",
+    langColor: "#FFF21A",
     category: "Java & Android",
     tags: ["Java", "Computer Vision", "Object Detection", "Accessibility"],
     url: "https://github.com/Kaushall2244/Virtual-ADAS-Co-Pilot",
@@ -77,7 +71,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 15,
     forks: 3,
     language: "C#",
-    langColor: "#178600",
+    langColor: "#A66BFF",
     category: "Game Dev & AR",
     tags: ["Unity", "AR Foundation", "C#", "Blender 3D"],
     url: "https://github.com/Kaushall2244/AR-Furniture-App",
@@ -89,7 +83,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 19,
     forks: 5,
     language: "Python",
-    langColor: "#3572A5",
+    langColor: "#A66BFF",
     category: "Python & AI",
     tags: ["Python", "AI", "NLP", "Automation"],
     url: "https://github.com/Kaushall2244/Wolfii-AI",
@@ -101,7 +95,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 8,
     forks: 2,
     language: "QML",
-    langColor: "#44a51c",
+    langColor: "#171717",
     category: "Systems & Tools",
     tags: ["QML", "Shell", "Linux", "Dotfiles"],
     url: "https://github.com/Kaushall2244/wolfii-shell",
@@ -113,7 +107,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 11,
     forks: 3,
     language: "Python",
-    langColor: "#3572A5",
+    langColor: "#A66BFF",
     category: "Python & AI",
     tags: ["Python", "Flask/Django", "SQL", "Web Dev"],
     url: "https://github.com/Kaushall2244/Job-Board",
@@ -125,7 +119,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 21,
     forks: 7,
     language: "Java",
-    langColor: "#b07219",
+    langColor: "#FFF21A",
     category: "Java & Android",
     tags: ["Java", "LeetCode", "Algorithms", "DSA"],
     url: "https://github.com/Kaushall2244/LeetCode-Kaushall",
@@ -137,7 +131,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 14,
     forks: 4,
     language: "Java",
-    langColor: "#b07219",
+    langColor: "#FFF21A",
     category: "Java & Android",
     tags: ["Java", "Networking", "Multiplayer", "Sockets"],
     url: "https://github.com/Kaushall2244/Online-Game-Matchmaking-System",
@@ -149,7 +143,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 9,
     forks: 2,
     language: "JavaScript",
-    langColor: "#f1e05a",
+    langColor: "#FFF21A",
     category: "Web & TypeScript",
     tags: ["JavaScript", "HTML5", "Game Dev", "Canvas"],
     url: "https://github.com/Kaushall2244/The-Cube",
@@ -161,7 +155,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 7,
     forks: 1,
     language: "JavaScript",
-    langColor: "#f1e05a",
+    langColor: "#FFF21A",
     category: "Web & TypeScript",
     tags: ["JavaScript", "Tamil Audio", "Web Audio API", "Interactive"],
     url: "https://github.com/Kaushall2244/Guess-The-Number-Tamil-",
@@ -173,7 +167,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 16,
     forks: 5,
     language: "Java",
-    langColor: "#b07219",
+    langColor: "#FFF21A",
     category: "Systems & Tools",
     tags: ["Java", "Media Processing", "Multi-Threading", "Desktop"],
     url: "https://github.com/Kaushall2244/Youtube-to-MP4-Converter",
@@ -185,7 +179,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 10,
     forks: 3,
     language: "PHP",
-    langColor: "#4F5D95",
+    langColor: "#A66BFF",
     category: "Web & TypeScript",
     tags: ["PHP", "MySQL", "Database", "Academic"],
     url: "https://github.com/Kaushall2244/Student-Infomation-System-Project",
@@ -197,7 +191,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 6,
     forks: 1,
     language: "Python",
-    langColor: "#3572A5",
+    langColor: "#A66BFF",
     category: "Python & AI",
     tags: ["Python", "Turtle Graphics", "Vector", "Algorithms"],
     url: "https://github.com/Kaushall2244/Python-Simple-Logos",
@@ -209,7 +203,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 25,
     forks: 9,
     language: "TypeScript",
-    langColor: "#3178c6",
+    langColor: "#A66BFF",
     category: "Web & TypeScript",
     tags: ["Next.js 15", "TypeScript", "Framer Motion", "Tailwind CSS"],
     url: "https://github.com/Kaushall2244/Kaushall-Dev-Portfolio",
@@ -221,7 +215,7 @@ const ALL_REPOSITORIES: Repository[] = [
     stars: 5,
     forks: 1,
     language: "CSS",
-    langColor: "#563d7c",
+    langColor: "#171717",
     category: "Web & TypeScript",
     tags: ["HTML5", "CSS3", "Responsive", "Portfolio"],
     url: "https://github.com/Kaushall2244/Kaushall-Protfolio",
@@ -238,11 +232,11 @@ const CATEGORIES = [
 ] as const;
 
 const LANGUAGE_BREAKDOWN = [
-  { name: "Java", percentage: 38, color: "#b07219" },
-  { name: "Python", percentage: 24, color: "#3572A5" },
-  { name: "TypeScript & JS", percentage: 18, color: "#3178c6" },
-  { name: "C# / Unity", percentage: 12, color: "#178600" },
-  { name: "Others (PHP/QML/CSS)", percentage: 8, color: "#bf0039" },
+  { name: "Java", percentage: 38, color: "#FFF21A" },
+  { name: "Python", percentage: 24, color: "#A66BFF" },
+  { name: "TypeScript & JS", percentage: 18, color: "#FFFFFF" },
+  { name: "C# / Unity", percentage: 12, color: "#C49BFF" },
+  { name: "Others (PHP/QML/CSS)", percentage: 8, color: "#737373" },
 ];
 
 export default function GitHubShowcase() {
@@ -250,14 +244,12 @@ export default function GitHubShowcase() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [repositories, setRepositories] = useState<Repository[]>(ALL_REPOSITORIES);
 
-  // Optional client-side sync to update repository counts/metadata from live GitHub API
   useEffect(() => {
     fetch("https://api.github.com/users/Kaushall2244/repos?per_page=100")
       .then((res) => (res.ok ? res.json() : null))
       .then((liveRepos) => {
         if (!Array.isArray(liveRepos) || liveRepos.length === 0) return;
 
-        // Merge live star/fork data into existing curated catalog
         setRepositories((prev) =>
           prev.map((repo) => {
             const match = liveRepos.find((r) => r.name.toLowerCase() === repo.name.toLowerCase());
@@ -274,7 +266,7 @@ export default function GitHubShowcase() {
         );
       })
       .catch(() => {
-        // Graceful fallback to rich local catalog
+        // Fallback to curated catalog
       });
   }, []);
 
@@ -294,7 +286,7 @@ export default function GitHubShowcase() {
     <section
       id="github"
       aria-label="GitHub Open Source Lab"
-      className="relative overflow-hidden py-32 md:py-44 px-6 md:px-10 lg:px-20 bg-transparent border-t border-black/5 dark:border-white/5"
+      className="relative overflow-hidden py-28 md:py-40 px-6 md:px-10 lg:px-20 bg-transparent border-t border-[#171717]/8 dark:border-white/8"
     >
       <div className="max-w-7xl mx-auto relative z-10 w-full">
         {/* Section Header */}
@@ -306,8 +298,8 @@ export default function GitHubShowcase() {
               viewport={{ once: true }}
               className="flex items-center gap-3"
             >
-              <div className="w-2.5 h-2.5 rounded-full bg-[#ffe880]" />
-              <span className="font-mono text-xs uppercase tracking-[0.35em] font-bold text-[#bf0039] dark:text-[#ffe880]">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#A66BFF]" />
+              <span className="font-mono text-xs uppercase tracking-[0.32em] font-bold text-[#171717] dark:text-[#FFF21A] bg-[#FFF21A] dark:bg-white/10 px-2.5 py-1 rounded">
                 04 // OPEN SOURCE REPOSITORIES
               </span>
             </motion.div>
@@ -321,35 +313,32 @@ export default function GitHubShowcase() {
             </div>
           </div>
 
-          {/* GitHub Header Profile Button */}
           <MagneticWrapper>
             <a
               href="https://github.com/Kaushall2244"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5 backdrop-blur-2xl transition-all duration-300 hover:border-[#ffe880] shadow-sm text-foreground hover:text-[#ffe880] self-start md:self-auto"
+              className="flex items-center gap-2.5 px-5 py-2.5 rounded-xl border border-[#171717] dark:border-white/15 bg-[#171717] text-white hover:bg-[#A66BFF] hover:border-[#A66BFF] transition-all duration-300 shadow-sm self-start md:self-auto"
             >
-              <Github size={16} className="text-[#ffe880]" />
-              <span className="font-mono text-xs font-bold tracking-wider">
-                @Kaushall2244
-              </span>
-              <ExternalLink size={13} className="opacity-60" />
+              <Github size={16} className="text-[#FFF21A]" />
+              <span className="font-mono text-xs font-bold tracking-wider">@Kaushall2244</span>
+              <ExternalLink size={13} className="opacity-70" />
             </a>
           </MagneticWrapper>
         </div>
 
-        {/* Filter Bar & Search Input Controls */}
-        <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 glass-card p-4 sm:p-5 rounded-2xl">
-          {/* Category Filter Tabs */}
+        {/* Filter Bar & Search Input */}
+        <div className="mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#1f1f1f] border border-[#171717]/12 dark:border-white/12 p-4 sm:p-5 rounded-2xl shadow-sm">
           <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`text-xs font-mono px-3.5 py-1.5 rounded-full transition-all duration-300 ${
+                className={`text-xs font-mono px-3.5 py-1.5 rounded-xl transition-all duration-200 font-bold ${
                   activeCategory === cat
-                    ? "bg-[#ffe880] text-black font-extrabold shadow-[0_0_15px_rgba(255,232,128,0.4)]"
-                    : "border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-foreground/70 hover:text-foreground"
+                    ? "bg-[#171717] text-[#FFF21A] dark:bg-[#FFF21A] dark:text-[#171717] shadow-sm"
+                    : "border border-[#171717]/10 dark:border-white/10 bg-[#f5f5f7] dark:bg-white/5 text-foreground/75 hover:text-foreground hover:border-[#A66BFF]"
                 }`}
               >
                 {cat}
@@ -357,24 +346,23 @@ export default function GitHubShowcase() {
             ))}
           </div>
 
-          {/* Search Box & Counter */}
           <div className="flex items-center gap-3">
             <div className="relative flex-1 sm:w-64">
               <Search
                 size={14}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-foreground/40 pointer-events-none"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-foreground/45 pointer-events-none"
               />
               <input
                 type="text"
-                placeholder="Search all repositories..."
+                placeholder="Search repositories..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-1.5 rounded-full text-xs font-mono border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-[#ffe880]"
+                className="w-full pl-9 pr-4 py-2 rounded-xl text-xs font-mono border border-[#171717]/12 dark:border-white/12 bg-[#f5f5f7] dark:bg-[#171717] text-foreground placeholder:text-foreground/45 focus:outline-none focus:border-[#A66BFF]"
               />
             </div>
 
-            <div className="font-mono text-[11px] text-foreground/60 whitespace-nowrap px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
-              {filteredRepos.length} / {ALL_REPOSITORIES.length} Repos
+            <div className="font-mono text-[11px] font-bold text-[#171717] whitespace-nowrap px-3 py-1.5 rounded-xl bg-[#FFF21A] border border-[#171717]/15">
+              {filteredRepos.length} / {ALL_REPOSITORIES.length}
             </div>
           </div>
         </div>
@@ -387,39 +375,39 @@ export default function GitHubShowcase() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: (idx % 6) * 0.06 }}
-              whileHover={{ y: -6 }}
-              className="glass-card saas-shimmer rounded-[28px] p-6 sm:p-7 flex flex-col justify-between group hover:border-[#bf0039] dark:hover:border-[#ffe880]/60 transition-all duration-300 shadow-xl"
+              transition={{ duration: 0.4, delay: (idx % 6) * 0.05 }}
+              whileHover={{ y: -5 }}
+              className="bg-white dark:bg-[#1f1f1f] border border-[#171717]/12 dark:border-white/12 rounded-2xl p-6 sm:p-7 flex flex-col justify-between group hover:border-[#A66BFF] dark:hover:border-[#FFF21A] transition-all duration-300 shadow-[0_8px_28px_rgba(23,23,23,0.05)] hover:shadow-[0_18px_40px_rgba(23,23,23,0.1)]"
             >
               <div>
-                {/* Repo Header */}
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <div className="flex items-center gap-2 text-foreground font-mono text-xs font-bold truncate">
-                    <Code2 size={16} className="text-[#bf0039] dark:text-[#ffe880] flex-shrink-0" />
-                    <span className="truncate group-hover:text-[#ffe880] transition-colors">
+                    <span className="p-1.5 rounded-lg bg-[#A66BFF]/15 text-[#6E34D9] dark:text-[#A66BFF] shrink-0">
+                      <Code2 size={14} />
+                    </span>
+                    <span className="truncate group-hover:text-[#6E34D9] dark:group-hover:text-[#FFF21A] transition-colors">
                       {repo.name}
                     </span>
                   </div>
 
-                  <span className="px-2.5 py-0.5 rounded-full text-[9px] font-mono border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-foreground/60 font-semibold flex-shrink-0">
+                  <span className="px-2.5 py-0.5 rounded-md text-[9px] font-mono border border-[#171717]/10 dark:border-white/10 bg-[#f5f5f7] dark:bg-white/5 text-foreground/65 font-semibold shrink-0">
                     Public
                   </span>
                 </div>
 
-                <div className="text-[11px] font-mono text-[#bf0039] dark:text-[#ffe880] font-bold mb-2">
+                <div className="text-[11px] font-mono text-[#6E34D9] dark:text-[#A66BFF] font-bold mb-2">
                   {repo.tagline}
                 </div>
 
-                <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed min-h-[48px]">
+                <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed min-h-[48px]">
                   {repo.description}
                 </p>
 
-                {/* Tech Tags */}
                 <div className="flex flex-wrap gap-1.5 mt-5">
                   {repo.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded-md text-[9px] font-mono border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.03] text-foreground/70"
+                      className="px-2 py-0.5 rounded-md text-[10px] font-mono border border-[#171717]/10 dark:border-white/10 bg-[#f5f5f7] dark:bg-white/5 text-foreground/75 font-medium"
                     >
                       {tag}
                     </span>
@@ -427,19 +415,18 @@ export default function GitHubShowcase() {
                 </div>
               </div>
 
-              {/* Repo Footer Stats & Code Link */}
-              <div className="mt-6 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
-                <div className="flex items-center gap-3 text-[11px] font-mono text-foreground/60">
-                  <span className="flex items-center gap-1.5">
+              <div className="mt-6 pt-4 border-t border-[#171717]/8 dark:border-white/10 flex items-center justify-between">
+                <div className="flex items-center gap-3 text-[11px] font-mono text-foreground/70">
+                  <span className="flex items-center gap-1.5 font-semibold">
                     <span
-                      className="w-2 h-2 rounded-full"
+                      className="w-2.5 h-2.5 rounded-full border border-[#171717]/20"
                       style={{ backgroundColor: repo.langColor }}
                     />
                     <span>{repo.language}</span>
                   </span>
 
-                  <span className="flex items-center gap-1">
-                    <Star size={11} className="text-yellow-500" />
+                  <span className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#FFF21A]/45 dark:bg-[#FFF21A]/15 text-[#171717] dark:text-[#FFF21A] font-bold">
+                    <Star size={11} />
                     <span>{repo.stars}</span>
                   </span>
 
@@ -455,7 +442,7 @@ export default function GitHubShowcase() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor-text="CODE"
-                    className="flex items-center gap-1 text-xs font-mono font-bold text-[#bf0039] dark:text-[#ffe880] hover:underline"
+                    className="flex items-center gap-1 text-xs font-mono font-bold text-[#171717] dark:text-[#FFF21A] hover:text-[#6E34D9] transition-colors"
                   >
                     <span>Code</span>
                     <ExternalLink size={12} />
@@ -467,42 +454,41 @@ export default function GitHubShowcase() {
         </div>
 
         {filteredRepos.length === 0 && (
-          <div className="py-16 text-center text-foreground/50 font-mono text-sm glass-card rounded-3xl mt-6">
+          <div className="py-16 text-center text-foreground/60 font-mono text-sm bg-white dark:bg-[#1f1f1f] border border-[#171717]/12 dark:border-white/12 rounded-2xl mt-6">
             No repositories found matching &quot;{searchQuery}&quot; in category &quot;{activeCategory}&quot;.
           </div>
         )}
 
-        {/* GitHub Language Breakdown & Telemetry Card */}
+        {/* Signature Carbon Dark (#171717) Telemetry Panel */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 glass-card saas-shimmer rounded-[32px] p-7 sm:p-10 shadow-xl"
+          className="mt-12 rounded-[28px] p-7 sm:p-10 bg-[#171717] text-white border border-[#171717] dark:border-white/15 shadow-2xl"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-black/10 dark:border-white/10">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-[#ffe880]/15 text-[#bf0039] dark:text-[#ffe880]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/12">
+            <div className="flex items-center gap-3.5">
+              <div className="p-3 rounded-xl bg-[#FFF21A] text-[#171717]">
                 <Activity size={20} />
               </div>
               <div>
-                <h3 className="font-display font-black text-xl text-foreground">
-                  Multi-Language Ecosystem & Telemetry
+                <h3 className="font-display font-black text-xl text-white">
+                  Multi-Language Ecosystem &amp; Telemetry
                 </h3>
-                <p className="font-mono text-xs text-foreground/60 mt-0.5">
+                <p className="font-mono text-xs text-white/65 mt-0.5">
                   16+ repositories spanning mobile systems, algorithmic tools, AI bots, and modern web apps
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs text-[#ffe880] font-bold">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <span>16 PUBLIC REPOSITORIES ACTIVE // 2026</span>
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-[#171717] bg-[#FFF21A] px-3 py-1.5 rounded-lg font-black self-start lg:self-auto">
+              <span className="w-2 h-2 rounded-full bg-[#A66BFF] animate-pulse" />
+              <span>16 PUBLIC REPOS ACTIVE // 2026</span>
             </div>
           </div>
 
-          {/* Multi-Segment Language Bar */}
           <div className="mt-6">
-            <div className="w-full h-3 rounded-full overflow-hidden flex bg-black/10 dark:bg-white/10 shadow-inner">
+            <div className="w-full h-3.5 rounded-full overflow-hidden flex bg-white/10 p-0.5">
               {LANGUAGE_BREAKDOWN.map((lang) => (
                 <div
                   key={lang.name}
@@ -511,33 +497,24 @@ export default function GitHubShowcase() {
                     backgroundColor: lang.color,
                   }}
                   title={`${lang.name}: ${lang.percentage}%`}
-                  className="h-full transition-all duration-500"
+                  className="h-full first:rounded-l-full last:rounded-r-full transition-all duration-500"
                 />
               ))}
             </div>
 
-            {/* Language Legend */}
             <div className="mt-4 flex flex-wrap gap-4 text-xs font-mono">
               {LANGUAGE_BREAKDOWN.map((lang) => (
                 <div key={lang.name} className="flex items-center gap-2">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ backgroundColor: lang.color }}
-                  />
-                  <span className="text-foreground/80 font-medium">
-                    {lang.name}
-                  </span>
-                  <span className="text-foreground/40 font-semibold">
-                    {lang.percentage}%
-                  </span>
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: lang.color }} />
+                  <span className="text-white/90 font-medium">{lang.name}</span>
+                  <span className="text-white/45 font-semibold">{lang.percentage}%</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Footer Callout */}
-          <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <span className="font-mono text-xs text-foreground/60">
+          <div className="mt-8 pt-6 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <span className="font-mono text-xs text-white/65">
               Want to see detailed commit logs, star the projects, or inspect the branch architecture?
             </span>
 
@@ -546,7 +523,7 @@ export default function GitHubShowcase() {
                 href="https://github.com/Kaushall2244"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-[#ffe880] text-black shadow-md hover:bg-white transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-[#FFF21A] text-[#171717] hover:bg-[#A66BFF] hover:text-white transition-all shadow-md"
               >
                 <span>Visit GitHub Profile</span>
                 <ExternalLink size={14} />

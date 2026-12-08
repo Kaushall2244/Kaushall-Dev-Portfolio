@@ -11,6 +11,7 @@ export interface Skill {
   description: string;
   tag: string;
   tech: string[];
+  featured?: boolean;
 }
 
 const skills: Skill[] = [
@@ -18,9 +19,10 @@ const skills: Skill[] = [
     title: "Web & CMS Development",
     subtitle: "Responsive & Scalable Websites",
     description:
-      "Crafting modern, accessible web interfaces and customized eCommerce storefronts using clean HTML, CSS, JavaScript, and WordPress.",
+      "Crafting modern, accessible web interfaces and customized eCommerce storefronts using clean HTML, CSS, JavaScript, Next.js, and WordPress.",
     tag: "WEB & CMS",
-    tech: ["HTML", "CSS", "JavaScript", "WordPress", "Responsive UI"],
+    tech: ["HTML", "CSS", "JavaScript", "Next.js", "WordPress"],
+    featured: false,
   },
   {
     title: "Software & Mobile Development",
@@ -29,6 +31,7 @@ const skills: Skill[] = [
       "Building robust mobile applications in Android Studio with location-based triggers, backed by structured object-oriented Java and Python scripts.",
     tag: "SOFTWARE & MOBILE",
     tech: ["Java", "Python", "Android Studio", "Geofencing APIs", "Algorithms"],
+    featured: true,
   },
   {
     title: "Game Dev & Augmented Reality",
@@ -36,7 +39,8 @@ const skills: Skill[] = [
     description:
       "Creating engaging game mechanics and real-world augmented reality visualizers with Unity, Unreal Engine 5, and AR technologies.",
     tag: "GAME DEV & AR",
-    tech: ["Unity", "Unreal Engine 5", "AR (Augmented Reality)", "C# / Blueprints", "Game Physics"],
+    tech: ["Unity", "Unreal Engine 5", "AR Foundation", "C# / Blueprints", "Game Physics"],
+    featured: true,
   },
   {
     title: "3D Modeling & Creative Editing",
@@ -45,6 +49,7 @@ const skills: Skill[] = [
       "Sculpting 3D models and environments in Blender, paired with high-impact color grading and professional post-production video editing.",
     tag: "3D & EDITING",
     tech: ["Blender", "Premiere Pro", "DaVinci Resolve", "3D Modeling", "Video Editing"],
+    featured: false,
   },
 ];
 
@@ -54,7 +59,12 @@ function SkillCard({ index, skill }: { index: number; skill: Skill }) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
-  const glowColor = isDark ? "rgba(255, 232, 128, 0.14)" : "rgba(191, 0, 57, 0.14)";
+  const isDarkCard = skill.featured;
+  const glowColor = isDarkCard
+    ? "rgba(255, 242, 26, 0.14)"
+    : isDark
+    ? "rgba(166, 107, 255, 0.18)"
+    : "rgba(166, 107, 255, 0.14)";
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!cardRef.current) return;
@@ -78,57 +88,89 @@ function SkillCard({ index, skill }: { index: number; skill: Skill }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: [0.25, 1, 0.5, 1] }}
-      className="group relative overflow-hidden rounded-[32px] p-8 md:p-10 flex flex-col h-full transition-all duration-500 shadow-2xl glass-card saas-shimmer hover:border-[#bf0039] dark:hover:border-[#ffe880]/60"
+      className={`group relative overflow-hidden rounded-[28px] p-8 md:p-10 flex flex-col h-full transition-all duration-300 border ${
+        isDarkCard
+          ? "bg-[#171717] text-white border-[#171717] dark:border-white/15 shadow-[0_22px_55px_rgba(23,23,23,0.22)] hover:border-[#FFF21A]"
+          : "bg-white dark:bg-[#1f1f1f] text-[#171717] dark:text-white border-[#171717]/12 dark:border-white/12 shadow-[0_14px_38px_rgba(23,23,23,0.06)] hover:border-[#A66BFF]"
+      }`}
     >
-      {/* Interactive mouse glow */}
+      {/* Interactive mouse spotlight */}
       <motion.div
         className="absolute inset-0 pointer-events-none z-0"
         animate={{
-          background: `radial-gradient(
-            280px circle at ${mouse.x}px ${mouse.y}px,
-            ${glowColor},
-            transparent 75%
-          )`,
+          background: `radial-gradient(280px circle at ${mouse.x}px ${mouse.y}px, ${glowColor}, transparent 75%)`,
         }}
         transition={{ duration: 0.08 }}
       />
 
-      {/* Decorative Grid Lines Inside Card */}
+      {/* Subtle grid inside card */}
       <div className="absolute inset-0 bg-grid-pattern opacity-[0.04] z-0 pointer-events-none" />
 
-      {/* Header Panel: Number + Tag */}
+      {/* Header Panel */}
       <div className="relative z-10 flex items-center justify-between mb-8">
-        <span className="font-mono text-xs uppercase tracking-widest rounded-xl px-3.5 py-1 border font-bold text-[#bf0039] dark:text-[#ffe880] bg-[#bf0039]/15 dark:bg-[#ffe880]/10 border-[#bf0039]/40 dark:border-[#ffe880]/30 shadow-sm">
+        <span
+          className={`font-mono text-xs uppercase tracking-widest rounded-xl px-3.5 py-1.5 font-black ${
+            isDarkCard
+              ? "bg-[#FFF21A] text-[#171717]"
+              : "bg-[#171717] text-[#FFF21A] dark:bg-[#FFF21A] dark:text-[#171717]"
+          }`}
+        >
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="font-mono text-[10px] text-[#bf0039] dark:text-[#ffe880] uppercase tracking-widest font-bold px-2 py-0.5 rounded bg-[#bf0039]/10 dark:bg-[#ffe880]/10 border border-[#bf0039]/30 dark:border-[#ffe880]/20">
-          {"// "}{skill.tag}
+        <span
+          className={`font-mono text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-md border ${
+            isDarkCard
+              ? "bg-[#A66BFF]/20 text-[#A66BFF] border-[#A66BFF]/40"
+              : "bg-[#A66BFF]/12 text-[#6E34D9] dark:text-[#A66BFF] border-[#A66BFF]/30"
+          }`}
+        >
+          {"// "}
+          {skill.tag}
         </span>
       </div>
 
       {/* Body Content */}
       <div className="relative z-10 flex-grow">
-        <h3 className="font-display font-black text-2xl md:text-3xl text-foreground group-hover:text-[#bf0039] dark:group-hover:text-[#ffe880] transition-colors duration-300">
+        <h3
+          className={`font-display font-black text-2xl md:text-3xl transition-colors duration-300 ${
+            isDarkCard
+              ? "text-white group-hover:text-[#FFF21A]"
+              : "text-[#171717] dark:text-white group-hover:text-[#6E34D9] dark:group-hover:text-[#FFF21A]"
+          }`}
+        >
           {skill.title}
         </h3>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-[#bf0039] dark:text-[#ffe880]/80 mt-1.5 font-bold">
+        <p
+          className={`font-mono text-[11px] uppercase tracking-widest mt-1.5 font-bold ${
+            isDarkCard ? "text-[#A66BFF]" : "text-[#6E34D9] dark:text-[#A66BFF]"
+          }`}
+        >
           {skill.subtitle}
         </p>
-        <p className="text-sm text-foreground/70 leading-relaxed mt-6">
+        <p
+          className={`text-sm leading-relaxed mt-5 ${
+            isDarkCard ? "text-white/75" : "text-[#171717]/75 dark:text-white/75"
+          }`}
+        >
           {skill.description}
         </p>
       </div>
 
       {/* Tech Tags */}
-      <div className="relative z-10 mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap gap-2.5">
+      <div
+        className={`relative z-10 mt-8 pt-6 border-t flex flex-wrap gap-2 ${
+          isDarkCard ? "border-white/12" : "border-[#171717]/10 dark:border-white/10"
+        }`}
+      >
         {skill.tech.map((tech) => (
           <motion.span
             key={tech}
-            whileHover={{
-              y: -3,
-              scale: 1.05,
-            }}
-            className="font-mono text-[10px] text-foreground/80 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-md px-3.5 py-1.5 transition-all duration-300 font-medium hover:border-[#bf0039] dark:hover:border-[#ffe880] hover:text-[#bf0039] dark:hover:text-[#ffe880]"
+            whileHover={{ y: -2, scale: 1.04 }}
+            className={`font-mono text-[11px] rounded-lg px-3 py-1.5 transition-all duration-200 font-semibold border ${
+              isDarkCard
+                ? "bg-white/8 border-white/12 text-white/90 hover:border-[#FFF21A] hover:text-[#FFF21A]"
+                : "bg-[#f5f5f7] dark:bg-white/5 border-[#171717]/10 dark:border-white/10 text-[#171717]/85 dark:text-white/85 hover:border-[#A66BFF]"
+            }`}
           >
             {tech}
           </motion.span>
@@ -143,7 +185,7 @@ export default function Skills() {
     <section
       id="skills"
       aria-label="Skills and Superpowers"
-      className="relative overflow-hidden py-36 px-6 md:px-10 lg:px-20 bg-transparent border-t border-black/5 dark:border-white/5"
+      className="relative overflow-hidden py-28 md:py-36 px-6 md:px-10 lg:px-20 bg-transparent border-t border-[#171717]/8 dark:border-white/8"
     >
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Indicator Badge */}
@@ -153,8 +195,8 @@ export default function Skills() {
           viewport={{ once: true }}
           className="flex items-center gap-3"
         >
-          <div className="w-2.5 h-2.5 rounded-full bg-[#bf0039] dark:bg-[#ffe880]" />
-          <span className="font-mono text-xs uppercase tracking-[0.35em] font-bold text-[#bf0039] dark:text-[#ffe880]">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#A66BFF]" />
+          <span className="font-mono text-xs uppercase tracking-[0.32em] font-bold text-[#171717] dark:text-[#FFF21A] bg-[#FFF21A] dark:bg-white/10 px-2.5 py-1 rounded">
             02 // TECHNICAL TOOLKIT
           </span>
         </motion.div>
@@ -167,17 +209,18 @@ export default function Skills() {
           />
         </div>
 
-        {/* Distinct Accent Line */}
+        {/* Dual Accent Line */}
         <motion.div
           initial={{ width: 0 }}
-          whileInView={{ width: 140 }}
+          whileInView={{ width: 160 }}
           viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="mt-8 h-[2px] bg-[#bf0039] dark:bg-[#ffe880]"
+          transition={{ duration: 0.9, delay: 0.25 }}
+          className="mt-8 h-1 rounded-full"
+          style={{ background: "linear-gradient(90deg, #171717 0%, #A66BFF 55%, #FFF21A 100%)" }}
         />
 
         {/* Skill Cards Grid */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
           {skills.map((skill, index) => (
             <SkillCard key={skill.title} index={index} skill={skill} />
           ))}

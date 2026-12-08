@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
- 
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "S Kaushall | Developer Portfolio",
@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Portfolio of S Kaushall - 3rd-year CSE student passionate about Web, Software, Game Dev & 3D Creator.",
     start_url: "/",
     display: "standalone",
-    background_color: "#06070a",
-    theme_color: "#ffe880",
+    background_color: "#ffffff",
+    theme_color: "#171717",
     icons: [
       {
         src: "/icon",

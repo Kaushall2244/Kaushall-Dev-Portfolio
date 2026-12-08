@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function TermsAndConditions() {
   return (
-    <div className="relative min-h-screen pt-28 pb-20 px-6 md:px-12 lg:px-24 max-w-5xl mx-auto text-foreground">
+    <div className="relative min-h-screen pt-28 pb-24 px-6 md:px-12 lg:px-24 max-w-5xl mx-auto text-foreground">
       {/* Back to Home Navigation */}
       <div className="mb-10">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-lg border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-all duration-200"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-lg border border-[#171717]/15 dark:border-white/15 bg-white dark:bg-[#1f1f1f] hover:border-[#A66BFF] transition-all duration-200 font-semibold"
         >
           <ArrowLeft size={14} />
           <span>Back to Portfolio</span>
@@ -25,8 +25,8 @@ export default function TermsAndConditions() {
       </div>
 
       {/* Header */}
-      <div className="border-b border-black/10 dark:border-white/10 pb-8 mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#bf0039]/10 dark:bg-[#ffe880]/10 text-[#bf0039] dark:text-[#ffe880] font-mono text-xs font-bold uppercase tracking-wider mb-4 border border-[#bf0039]/20 dark:border-[#ffe880]/20">
+      <div className="border-b border-[#171717]/10 dark:border-white/10 pb-8 mb-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FFF21A] text-[#171717] font-mono text-xs font-bold uppercase tracking-wider mb-4 border border-[#171717]/15">
           <FileText size={13} />
           <span>Terms of Use</span>
         </div>
@@ -34,27 +34,26 @@ export default function TermsAndConditions() {
           Terms & Conditions
         </h1>
         <p className="mt-3 font-mono text-xs text-foreground/60">
-          Last Updated: October 2026 &bull; Domain: https://skaushall.dev
+          Last Updated: December 2026 &bull; Domain: https://skaushall.dev
         </p>
       </div>
 
       {/* Terms Content */}
       <div className="flex flex-col gap-10 text-sm sm:text-base text-foreground/80 leading-relaxed font-sans">
-        {/* Section 1 */}
         <section className="flex flex-col gap-3">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-foreground flex items-center gap-2">
-            <CheckCircle size={18} className="text-[#bf0039] dark:text-[#ffe880]" />
+            <CheckCircle size={18} className="text-[#A66BFF]" />
             1. Agreement to Terms
           </h2>
           <p>
-            By accessing or browsing this website (<span className="font-mono text-xs font-bold text-foreground">https://skaushall.dev</span>), you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please discontinue use of this site.
+            By accessing or browsing this website (
+            <span className="font-mono text-xs font-bold text-foreground">https://skaushall.dev</span>), you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please discontinue use of this site.
           </p>
         </section>
 
-        {/* Section 2 */}
         <section className="flex flex-col gap-3">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-foreground flex items-center gap-2">
-            <ShieldCheck size={18} className="text-[#bf0039] dark:text-[#ffe880]" />
+            <ShieldCheck size={18} className="text-[#A66BFF]" />
             2. Intellectual Property & Code Samples
           </h2>
           <p>
@@ -65,14 +64,11 @@ export default function TermsAndConditions() {
           </p>
         </section>
 
-        {/* Section 3 */}
         <section className="flex flex-col gap-3">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-foreground">
             3. Acceptable Use
           </h2>
-          <p>
-            When accessing this website, you agree not to:
-          </p>
+          <p>When accessing this website, you agree not to:</p>
           <ul className="list-disc pl-6 space-y-2 text-foreground/75">
             <li>Engage in any automated data scraping or extraction that imposes an unreasonable burden on site infrastructure.</li>
             <li>Attempt to bypass security headers, conduct denial-of-service attempts, or inject malicious payloads.</li>
@@ -80,7 +76,6 @@ export default function TermsAndConditions() {
           </ul>
         </section>
 
-        {/* Section 4 */}
         <section className="flex flex-col gap-3">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-foreground">
             4. External Third-Party Links
@@ -90,10 +85,9 @@ export default function TermsAndConditions() {
           </p>
         </section>
 
-        {/* Section 5 */}
         <section className="flex flex-col gap-3">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-foreground flex items-center gap-2">
-            <AlertTriangle size={18} className="text-[#bf0039] dark:text-[#ffe880]" />
+            <AlertTriangle size={18} className="text-[#A66BFF]" />
             5. Disclaimer of Warranties
           </h2>
           <p>
@@ -101,7 +95,6 @@ export default function TermsAndConditions() {
           </p>
         </section>
 
-        {/* Section 6 */}
         <section className="flex flex-col gap-3">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-foreground">
             6. Limitation of Liability
@@ -111,19 +104,16 @@ export default function TermsAndConditions() {
           </p>
         </section>
 
-        {/* Section 7 */}
-        <section className="flex flex-col gap-3 border-t border-black/10 dark:border-white/10 pt-6">
+        <section className="flex flex-col gap-3 border-t border-[#171717]/10 dark:border-white/10 pt-6">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-foreground flex items-center gap-2">
-            <Mail size={18} className="text-[#bf0039] dark:text-[#ffe880]" />
+            <Mail size={18} className="text-[#A66BFF]" />
             7. Inquiries
           </h2>
-          <p>
-            For questions or legal correspondence regarding these Terms & Conditions, please reach out via email:
-          </p>
-          <div className="p-4 rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/[0.02] font-mono text-xs sm:text-sm flex flex-col gap-1">
-            <span className="font-bold text-foreground">S Kaushall</span>
-            <span className="text-foreground/70">Email: githeshkaushall@gmail.com</span>
-            <span className="text-foreground/70">Location: Coimbatore, Tamil Nadu, India</span>
+          <p>For questions or legal correspondence regarding these Terms & Conditions, please reach out via email:</p>
+          <div className="p-5 rounded-xl border border-[#171717]/15 dark:border-white/15 bg-[#171717] text-white font-mono text-xs sm:text-sm flex flex-col gap-1">
+            <span className="font-bold text-[#FFF21A]">S Kaushall</span>
+            <span className="text-white/80">Email: githeshkaushall@gmail.com</span>
+            <span className="text-white/60">Location: Coimbatore, Tamil Nadu, India</span>
           </div>
         </section>
       </div>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <!-- Architectural Grid -->
+  <g stroke="#171717" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M160 0V450M320 0V450M480 0V450M640 0V450"/>
+  </g>
+  <!-- Dark Vision HUD Frame -->
+  <rect x="70" y="55" width="660" height="340" rx="26" fill="#171717"/>
+  <rect x="86" y="71" width="628" height="308" rx="18" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Detection Bounding Box 1 -->
+  <rect x="135" y="130" width="190" height="175" rx="12" fill="#FFF21A" fill-opacity="0.08" stroke="#FFF21A" stroke-width="2.5"/>
+  <rect x="135" y="114" width="112" height="22" rx="6" fill="#FFF21A"/>
+  <rect x="145" y="121" width="90" height="8" rx="4" fill="#171717"/>
+  <circle cx="230" cy="218" r="36" fill="#FFF21A" fill-opacity="0.16" stroke="#FFF21A" stroke-width="1.5"/>
+  <circle cx="230" cy="218" r="8" fill="#FFF21A"/>
+  <!-- Detection Bounding Box 2 -->
+  <rect x="375" y="155" width="165" height="150" rx="12" fill="#A66BFF" fill-opacity="0.12" stroke="#A66BFF" stroke-width="2.5"/>
+  <rect x="375" y="139" width="96" height="22" rx="6" fill="#A66BFF"/>
+  <rect x="385" y="146" width="76" height="8" rx="4" fill="#FFFFFF"/>
+  <!-- Scanning Laser Line -->
+  <line x1="95" y1="242" x2="705" y2="242" stroke="#FFF21A" stroke-width="2" stroke-opacity="0.8"/>
+  <!-- Audio Guidance Panel -->
+  <rect x="568" y="120" width="120" height="210" rx="14" fill="#242424" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <circle cx="628" cy="160" r="22" fill="#A66BFF" fill-opacity="0.22" stroke="#A66BFF" stroke-width="2"/>
+  <circle cx="628" cy="160" r="8" fill="#FFF21A"/>
+  <!-- Sound Wave Bars -->
+  <rect x="594" y="218" width="8" height="32" rx="4" fill="#FFF21A"/>
+  <rect x="610" y="202" width="8" height="64" rx="4" fill="#A66BFF"/>
+  <rect x="626" y="192" width="8" height="84" rx="4" fill="#FFF21A"/>
+  <rect x="642" y="206" width="8" height="56" rx="4" fill="#A66BFF"/>
+  <rect x="658" y="220" width="8" height="28" rx="4" fill="#FFFFFF" fill-opacity="0.6"/>
+  <rect x="590" y="294" width="76" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.8"/>
+  <!-- Corner Crosshairs -->
+  <path d="M104 96V86H114M696 96V86H686M104 354V364H114M696 354V364H686" stroke="#FFF21A" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

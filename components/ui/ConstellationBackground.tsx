@@ -28,9 +28,6 @@ export default function ConstellationBackground() {
       active: false,
     };
 
-    const goldColor = isDark ? "#ffe880" : "#d97706";
-    const secondaryColor = "#bf0039";
-
     class Particle {
       x: number;
       y: number;
@@ -38,25 +35,31 @@ export default function ConstellationBackground() {
       vy: number;
       radius: number;
       baseRadius: number;
-      type: "gold" | "secondary";
+      variant: "yellow" | "violet" | "dark";
       alpha: number;
 
       constructor(width: number, height: number) {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.2;
-        this.vy = (Math.random() - 0.5) * 0.2;
-        this.baseRadius = Math.random() * 1.5 + 2; // 2px - 3.5px
+        this.vx = (Math.random() - 0.5) * 0.22;
+        this.vy = (Math.random() - 0.5) * 0.22;
+        this.baseRadius = Math.random() * 1.5 + 2.2;
         this.radius = this.baseRadius;
-        this.type = Math.random() > 0.4 ? "gold" : "secondary";
-        this.alpha = Math.random() * 0.3 + 0.55;
+        const roll = Math.random();
+        if (roll < 0.48) {
+          this.variant = "violet";
+        } else if (roll < 0.84) {
+          this.variant = "yellow";
+        } else {
+          this.variant = "dark";
+        }
+        this.alpha = isDark ? Math.random() * 0.25 + 0.55 : Math.random() * 0.18 + 0.72;
       }
 
       update(width: number, height: number) {
         this.x += this.vx;
         this.y += this.vy;
 
-        // Soft bounce at viewport boundary
         if (this.x < 0) {
           this.x = 0;
           this.vx *= -1;
@@ -73,7 +76,6 @@ export default function ConstellationBackground() {
           this.vy *= -1;
         }
 
-        // Active Gentle Mouse Attraction Force
         if (mouse.active) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
@@ -81,7 +83,6 @@ export default function ConstellationBackground() {
 
           if (distSq < mouse.radiusSq && distSq > 4) {
             const dist = Math.sqrt(distSq);
-            // Greatly decreased attraction force for calm, smooth motion
             const force = (1 - dist / mouse.radius) * 0.012;
             this.vx += (dx / dist) * force;
             this.vy += (dy / dist) * force;
@@ -93,7 +94,6 @@ export default function ConstellationBackground() {
           this.radius = this.baseRadius;
         }
 
-        // Clamp maximum speed to ensure calm, fluid behavior
         const maxSpeed = 0.55;
         const currentSpeed = Math.hypot(this.vx, this.vy);
         if (currentSpeed > maxSpeed) {
@@ -101,11 +101,9 @@ export default function ConstellationBackground() {
           this.vy = (this.vy / currentSpeed) * maxSpeed;
         }
 
-        // Friction dampening
         this.vx *= 0.96;
         this.vy *= 0.96;
 
-        // Maintain gentle ambient drift if nearly stationary
         if (currentSpeed < 0.08) {
           this.vx += (Math.random() - 0.5) * 0.03;
           this.vy += (Math.random() - 0.5) * 0.03;
@@ -113,19 +111,36 @@ export default function ConstellationBackground() {
       }
 
       draw(context: CanvasRenderingContext2D) {
-        // Outer gentle glow ring (Hardware-accelerated simple arc, 0 convolution overhead)
+        const fillColor =
+          this.variant === "violet"
+            ? "#A66BFF"
+            : this.variant === "yellow"
+            ? "#FFF21A"
+            : isDark
+            ? "#FFFFFF"
+            : "#171717";
+
+        // Soft theme halo
         context.beginPath();
-        context.arc(this.x, this.y, this.radius * 2, 0, Math.PI * 2);
-        context.globalAlpha = this.alpha * 0.18;
-        context.fillStyle = this.type === "gold" ? goldColor : secondaryColor;
+        context.arc(this.x, this.y, this.radius * 2.2, 0, Math.PI * 2);
+        context.globalAlpha = this.variant === "yellow" && !isDark ? 0.35 : this.alpha * 0.2;
+        context.fillStyle = this.variant === "dark" && !isDark ? "#A66BFF" : fillColor;
         context.fill();
 
-        // Core sharp particle
+        // Sharp core dot
         context.beginPath();
         context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         context.globalAlpha = this.alpha;
-        context.fillStyle = this.type === "gold" ? goldColor : secondaryColor;
+        context.fillStyle = fillColor;
         context.fill();
+
+        // Crisp #171717 micro-ring around Volt Yellow nodes on white canvas so they pop cleanly
+        if (this.variant === "yellow" && !isDark) {
+          context.globalAlpha = 0.75;
+          context.lineWidth = 0.9;
+          context.strokeStyle = "#171717";
+          context.stroke();
+        }
       }
     }
 
@@ -141,7 +156,6 @@ export default function ConstellationBackground() {
 
       ctx.scale(dpr, dpr);
 
-      // Balanced particle density for fluid performance & elegance
       const count = width < 768 ? 14 : 24;
       particles = [];
       for (let i = 0; i < count; i++) {
@@ -149,9 +163,7 @@ export default function ConstellationBackground() {
       }
     };
 
-    const handleResize = () => {
-      init();
-    };
+    const handleResize = () => init();
 
     const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
@@ -176,7 +188,7 @@ export default function ConstellationBackground() {
 
     init();
 
-    const maxDist = 140;
+    const maxDist = 145;
     const maxDistSq = maxDist * maxDist;
 
     const animate = () => {
@@ -190,14 +202,12 @@ export default function ConstellationBackground() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Draw particles
       for (let i = 0; i < particles.length; i++) {
         particles[i].update(width, height);
         particles[i].draw(ctx);
       }
 
-      // 2. Draw particle-to-particle constellation lines (batched, high-perf)
-      ctx.lineWidth = 0.85;
+      ctx.lineWidth = 0.9;
       for (let i = 0; i < particles.length; i++) {
         const p1 = particles[i];
 
@@ -209,29 +219,24 @@ export default function ConstellationBackground() {
 
           if (distSq < maxDistSq) {
             const dist = Math.sqrt(distSq);
-            const alpha = (1 - dist / maxDist) * (isDark ? 0.28 : 0.2);
+            const alpha = (1 - dist / maxDist) * (isDark ? 0.28 : 0.24);
 
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
 
-            if (p1.type === "gold" && p2.type === "gold") {
+            if (p1.variant === "yellow" || p2.variant === "yellow") {
               ctx.strokeStyle = isDark
-                ? `rgba(255, 232, 128, ${alpha * 1.1})`
-                : `rgba(217, 119, 6, ${alpha * 1.1})`;
-            } else if (p1.type === "secondary" && p2.type === "secondary") {
-              ctx.strokeStyle = `rgba(191, 0, 57, ${alpha * 0.9})`;
+                ? `rgba(255, 242, 26, ${alpha})`
+                : `rgba(166, 107, 255, ${alpha * 1.05})`;
             } else {
-              ctx.strokeStyle = isDark
-                ? `rgba(255, 232, 128, ${alpha * 0.6})`
-                : `rgba(191, 0, 57, ${alpha * 0.6})`;
+              ctx.strokeStyle = `rgba(166, 107, 255, ${alpha * 1.1})`;
             }
 
             ctx.stroke();
           }
         }
 
-        // 3. Draw mouse-to-particle interactive beams
         if (mouse.active) {
           const dx = p1.x - mouse.x;
           const dy = p1.y - mouse.y;
@@ -239,17 +244,18 @@ export default function ConstellationBackground() {
 
           if (distSq < mouse.radiusSq) {
             const dist = Math.sqrt(distSq);
-            const alpha = (1 - dist / mouse.radius) * 0.4;
+            const alpha = (1 - dist / mouse.radius) * (isDark ? 0.38 : 0.32);
 
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = p1.type === "gold"
-              ? (isDark ? `rgba(255, 232, 128, ${alpha})` : `rgba(217, 119, 6, ${alpha})`)
-              : `rgba(191, 0, 57, ${alpha})`;
-            ctx.lineWidth = 1.0;
+            ctx.strokeStyle =
+              p1.variant === "yellow" && isDark
+                ? `rgba(255, 242, 26, ${alpha})`
+                : `rgba(166, 107, 255, ${alpha})`;
+            ctx.lineWidth = 1.05;
             ctx.stroke();
-            ctx.lineWidth = 0.85;
+            ctx.lineWidth = 0.9;
           }
         }
       }

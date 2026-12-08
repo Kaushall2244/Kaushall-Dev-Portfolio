@@ -20,7 +20,7 @@ export function ProjectCard({ project }: Props) {
     y: -400,
   });
 
-  const glowColor = isDark ? "rgba(255,232,128,.14)" : "rgba(191,0,57,.12)";
+  const glowColor = isDark ? "rgba(255,242,26,.14)" : "rgba(166,107,255,.14)";
 
   return (
     <motion.div
@@ -59,8 +59,8 @@ export function ProjectCard({ project }: Props) {
       }
       className={`group relative h-[640px] w-[480px] shrink-0 overflow-hidden rounded-[42px] border p-8 transition-all duration-500 backdrop-blur-2xl ${
         isDark
-          ? "border-white/15 bg-white/[0.04] shadow-[0_16px_45px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.2)] hover:border-[#ffe880]/50"
-          : "border-black/10 bg-white/85 shadow-[0_16px_45px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] hover:border-[#bf0039]/60"
+          ? "border-white/15 bg-white/[0.04] shadow-[0_16px_45px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.2)] hover:border-[#FFF21A]/50"
+          : "border-[#171717]/10 bg-white/95 shadow-[0_16px_45px_rgba(23,23,23,0.08)] hover:border-[#A66BFF]/60"
       }`}
     >
       <motion.div
@@ -89,7 +89,7 @@ export function ProjectCard({ project }: Props) {
             repeat: Infinity,
           }}
           className={`absolute -top-40 -right-32 h-96 w-96 rounded-full blur-[160px] ${
-            isDark ? "bg-[#ffe880]" : "bg-[#bf0039]/25"
+            isDark ? "bg-[#FFF21A]" : "bg-[#A66BFF]/25"
           }`}
         />
 
@@ -157,7 +157,7 @@ export function ProjectCard({ project }: Props) {
               ease: "linear",
             }}
             className={`absolute -top-12 -right-12 h-44 w-44 rounded-full border border-dashed ${
-              isDark ? "border-[#ffe880]/20" : "border-[#bf0039]/30"
+              isDark ? "border-[#FFF21A]/25" : "border-[#A66BFF]/35"
             }`}
           />
           <motion.div
@@ -201,8 +201,8 @@ export function ProjectCard({ project }: Props) {
           <div
             className={`rounded-full border px-4 py-1.5 ${
               isDark
-                ? "border-[#ffe880]/30 bg-[#ffe880]/10 text-[#ffe880]"
-                : "border-[#bf0039]/40 bg-[#bf0039]/15 text-[#bf0039] font-bold"
+                ? "border-[#FFF21A]/30 bg-[#FFF21A]/10 text-[#FFF21A]"
+                : "border-[#171717]/15 bg-[#FFF21A] text-[#171717] font-bold"
             }`}
           >
             <p className="text-[10px] uppercase tracking-[0.35em] font-bold font-mono">
@@ -251,12 +251,12 @@ export function ProjectCard({ project }: Props) {
             </span>
             <span
               className={`text-[9px] font-mono uppercase tracking-widest flex items-center gap-1.5 mt-0.5 font-bold ${
-                isDark ? "text-[#ffe880]" : "text-[#bf0039]"
+                isDark ? "text-[#FFF21A]" : "text-[#A66BFF]"
               }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-                  isDark ? "bg-[#ffe880]" : "bg-[#bf0039]"
+                  isDark ? "bg-[#FFF21A]" : "bg-[#A66BFF]"
                 }`}
               />
               {project.status}
@@ -267,7 +267,7 @@ export function ProjectCard({ project }: Props) {
             {project.github && (
               <a
                 href={project.github}
-                className="p-2.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/15 text-foreground/70 hover:text-[#bf0039] dark:hover:text-[#ffe880] hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 transition-colors duration-300 interactive-node shadow-md"
+                className="p-2.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/15 text-foreground/70 hover:text-[#171717] dark:hover:text-[#FFF21A] hover:border-[#A66BFF] dark:hover:border-[#FFF21A]/50 transition-colors duration-300 interactive-node shadow-md"
                 data-cursor-text="CODE"
               >
                 <Github size={15} />
@@ -276,7 +276,7 @@ export function ProjectCard({ project }: Props) {
             {project.demo && (
               <a
                 href={project.demo}
-                className="p-2.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/15 text-foreground/70 hover:text-[#bf0039] dark:hover:text-[#ffe880] hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 transition-colors duration-300 interactive-node shadow-md"
+                className="p-2.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/15 text-foreground/70 hover:text-[#171717] dark:hover:text-[#FFF21A] hover:border-[#A66BFF] dark:hover:border-[#FFF21A]/50 transition-colors duration-300 interactive-node shadow-md"
                 data-cursor-text="LIVE"
               >
                 <ExternalLink size={15} />

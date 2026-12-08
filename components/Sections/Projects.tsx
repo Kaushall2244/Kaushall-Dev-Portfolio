@@ -1,49 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ExternalLink,
-  Github,
-  Sparkles,
-  ArrowUpRight,
-  Flame,
-  CheckCircle2,
-  Circle,
-  Scan,
-  Volume2,
-  Navigation2,
-  Radio,
-  Gamepad2,
-  Terminal,
-  RotateCw,
-  ShoppingBag,
-  MapPin,
-  Eye,
-  Box,
-  Layers,
-} from "lucide-react";
+import { motion, LayoutGroup } from "framer-motion";
+import { Sparkles, CheckCircle2, Circle } from "lucide-react";
 import TextReveal from "../ui/TextReveal";
-import MagneticWrapper from "../ui/Magnetic";
-import ProjectModal, { ProjectDetail } from "../ui/ProjectModal";
-import { useTheme } from "../Global/ThemeProvider";
+import ExpandableProjectCard, { ExpandableProjectItem } from "../ui/ExpandableProjectCard";
 
 const CATEGORIES = ["All", "Mobile & Android", "AI & Vision", "Web & WordPress", "Game Dev & AR"];
 
-const PROJECTS_DATA: ProjectDetail[] = [
+const PROJECTS_DATA: ExpandableProjectItem[] = [
   {
     id: "dayflow",
+    imageSrc: "/Images/projects/dayflow.svg",
     title: "DayFlow Android App",
     subtitle: "Location-Based Habit Tracker",
-    tagline: "Context-aware habit tracking that triggers routines based on where you are.",
+    description:
+      "Context-aware habit tracking that automatically prompts your routines based on physical locations like the library, gym, or study desk.",
     category: "Mobile & Android",
     year: "2026",
     role: "Android Developer",
     status: "Active Project",
-    description:
-      "DayFlow is a native Android application built with Android Studio and Java that connects daily habits with physical locations using geofencing. When you arrive at the library, gym, or study desk, DayFlow automatically prompts your designated routines.",
     story:
-      "Traditional habit trackers rely on static time-based notifications that are easily dismissed. DayFlow solves this by tying habits to physical context using location awareness, triggering actionable reminders when and where they matter most.",
+      "Traditional habit trackers rely on static time-based notifications that are easily dismissed. DayFlow solves this by tying habits to physical context using Android geofencing, triggering actionable reminders when and where they matter most.",
     features: [
       "Geofencing boundary detection for contextual habit prompts",
       "Dynamic habit streak tracking and visual progress statistics",
@@ -51,45 +29,45 @@ const PROJECTS_DATA: ProjectDetail[] = [
       "Clean, responsive native Android UI designed for rapid daily check-ins",
     ],
     tech: ["Android Studio", "Java", "Location Services", "Geofencing API", "SQLite / Room"],
-    github: "https://github.com/Kaushall2244",
-    demo: "https://github.com/Kaushall2244",
+    github: "https://github.com/Kaushall2244/DayFlow",
+    demo: "https://github.com/Kaushall2244/DayFlow",
   },
   {
     id: "visionmate",
+    imageSrc: "/Images/projects/visionmate.svg",
     title: "VisionMate AI",
     subtitle: "Blind Object Detection & Assistive App",
-    tagline: "Empowering visually impaired users through real-time object detection and audio guidance.",
+    description:
+      "Empowering visually impaired users through real-time computer vision obstacle detection and instant spoken audio guidance.",
     category: "AI & Vision",
     year: "2026",
     role: "AI & Software Developer",
     status: "Active Prototype",
-    description:
-      "VisionMate AI is an assistive computer vision system designed to identify spatial obstacles and everyday objects in real-time, delivering immediate audio narration to visually impaired users.",
     story:
-      "Created to make independent navigation accessible and safe. The system processes visual camera frames locally with high speed, converting obstacle detections into intuitive spoken auditory cues.",
+      "Created to make independent navigation accessible and safe. The system processes visual camera frames locally at high speed, converting obstacle detections into intuitive spoken auditory cues.",
     features: [
-      "Real-time multi-object detection and spatial tracking",
-      "Instant spoken audio cues announcing detected objects and proximity",
+      "Real-time multi-object detection and spatial proximity tracking",
+      "Instant spoken audio cues announcing detected objects and distance",
       "Lightweight edge deployment model optimized for mobile hardware",
       "Accessibility-focused interface with clear audio feedback",
     ],
     tech: ["Python", "Computer Vision", "Object Detection", "Text-to-Speech (TTS)", "Mobile Integration"],
-    github: "https://github.com/Kaushall2244",
-    demo: "https://github.com/Kaushall2244",
+    github: "https://github.com/Kaushall2244/Virtual-ADAS-Co-Pilot",
+    demo: "https://github.com/Kaushall2244/Virtual-ADAS-Co-Pilot",
   },
   {
     id: "srijaiagency",
-    title: "SriJaiAgency",
+    imageSrc: "/Images/projects/srijaiagency.svg",
+    title: "SriJaiAgency Store",
     subtitle: "eCommerce Website (WordPress)",
-    tagline: "Full-featured commercial eCommerce storefront tailored for business growth.",
+    description:
+      "Full-featured commercial eCommerce storefront tailored for business growth with custom product catalog and online checkout.",
     category: "Web & WordPress",
     year: "2025",
     role: "WordPress & Web Developer",
     status: "Live Production",
-    description:
-      "A comprehensive eCommerce website developed on WordPress for SriJaiAgency, featuring an interactive product catalog, custom branding, payment integration, and mobile responsiveness.",
     story:
-      "Designed and deployed as a live commercial storefront for SriJaiAgency. The platform provides a smooth shopping experience, fast loading speeds, and seamless order management.",
+      "Designed and deployed as a live commercial storefront for SriJaiAgency. The platform delivers a smooth shopping experience, fast loading speeds, and seamless order management.",
     features: [
       "Full WooCommerce product catalog with categorization and search",
       "Responsive mobile-first eCommerce UI customized for the brand",
@@ -102,17 +80,17 @@ const PROJECTS_DATA: ProjectDetail[] = [
   },
   {
     id: "ar-furniture",
+    imageSrc: "/Images/projects/ar-furniture.svg",
     title: "AR Furniture App",
     subtitle: "Augmented Reality Space Visualizer (Unity)",
-    tagline: "Visualizing 3D furniture models directly in your room at true scale.",
+    description:
+      "Visualizing 3D furniture models directly in your physical room at true 1:1 scale with surface plane detection.",
     category: "Game Dev & AR",
     year: "2026",
     role: "AR & Unity Developer",
     status: "Under Development",
-    description:
-      "An Augmented Reality mobile application built with Unity that allows users to place, rotate, and customize 3D furniture assets in their real-world environment using surface plane detection.",
     story:
-      "Buying furniture without knowing how it fits in a room leads to guesswork. This AR app lets users drop 3D furniture models onto the floor at true 1:1 scale, rotate them, inspect textures, and verify dimensions in real time.",
+      "Buying furniture without knowing how it fits in a room leads to guesswork. This AR app lets users drop 3D furniture models onto the floor at true 1:1 scale, rotate them, inspect PBR textures, and verify dimensions in real time.",
     features: [
       "Real-time horizontal plane detection for realistic floor placement",
       "Accurate 1:1 real-world physical scale rendering of 3D models",
@@ -120,20 +98,20 @@ const PROJECTS_DATA: ProjectDetail[] = [
       "Environmental lighting estimation for realistic shadows and reflections",
     ],
     tech: ["Unity", "AR Foundation", "C#", "Blender (3D Modeling)", "PBR Textures"],
-    github: "https://github.com/Kaushall2244",
-    demo: "https://github.com/Kaushall2244",
+    github: "https://github.com/Kaushall2244/AR-Furniture-App",
+    demo: "https://github.com/Kaushall2244/AR-Furniture-App",
   },
   {
     id: "tracksphere",
+    imageSrc: "/Images/projects/tracksphere.svg",
     title: "TrackSphere",
     subtitle: "Real-Time Location Tracker",
-    tagline: "High-accuracy live transport tracking and coordinate telemetry.",
+    description:
+      "High-accuracy live transport tracking and coordinate telemetry system with smart geofence boundary alerts.",
     category: "Mobile & Android",
     year: "2025",
     role: "Software Developer",
     status: "Production Ready",
-    description:
-      "TrackSphere is a real-time location tracking system developed to stream geolocation telemetry, compute travel routes, and deliver instant boundary alerts with low latency.",
     story:
       "Built to address the problem of tracking transport and mobile assets with pinpoint precision. The platform logs coordinate waypoints, estimates arrival times, and delivers real-time spatial updates.",
     features: [
@@ -143,18 +121,16 @@ const PROJECTS_DATA: ProjectDetail[] = [
       "High performance backend designed for low-latency updates",
     ],
     tech: ["Java", "Python", "GPS Telemetry", "Mapping APIs", "Sockets / REST"],
-    github: "https://github.com/Kaushall2244",
-    demo: "https://github.com/Kaushall2244",
+    github: "https://github.com/Kaushall2244/TrackSphere-Location-Tracker",
+    demo: "https://github.com/Kaushall2244/TrackSphere-Location-Tracker",
   },
 ];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const [openProjectId, setOpenProjectId] = useState<string | null>(null);
 
-  // Interactive Live Task State for DayFlow Bento Card
+  // Interactive DayFlow geofence widget shown inside DayFlow's expanded modal
   const [tasks, setTasks] = useState([
     { id: 1, location: "Campus Library", text: "Read 2 chapters of Operating Systems", done: true },
     { id: 2, location: "Campus Gym", text: "30 min cardio and core workout", done: true },
@@ -162,18 +138,69 @@ export default function Projects() {
   ]);
 
   const toggleTask = (id: number) => {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  };
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.category === activeCategory);
+
+  const renderWidget = (id: string) => {
+    if (id !== "dayflow") return undefined;
+
+    return (
+      <div className="p-4 sm:p-5 rounded-xl border border-[#171717]/12 dark:border-white/12 bg-[#f7f7f9] dark:bg-[#171717]">
+        <div className="flex items-center justify-between mb-3 text-xs font-mono border-b border-[#171717]/10 dark:border-white/10 pb-2">
+          <span className="font-bold flex items-center gap-1.5 text-[#171717] dark:text-[#FFF21A]">
+            <Sparkles size={13} className="text-[#A66BFF]" />
+            INTERACTIVE GEOFENCE PREVIEW
+          </span>
+          <span className="text-[#171717]/60 dark:text-white/60">
+            {tasks.filter((t) => t.done).length}/{tasks.length} Done
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {tasks.map((task) => (
+            <div
+              key={task.id}
+              onClick={() => toggleTask(task.id)}
+              className={`flex items-center justify-between p-2.5 rounded-lg border transition-all cursor-pointer ${
+                task.done
+                  ? "bg-[#FFF21A]/35 dark:bg-[#FFF21A]/15 border-[#171717]/20 dark:border-[#FFF21A]/40 text-[#171717] dark:text-white"
+                  : "bg-white dark:bg-white/5 border-[#171717]/10 dark:border-white/10 text-[#171717]/75 dark:text-white/75"
+              }`}
+            >
+              <div className="flex items-center gap-2.5">
+                {task.done ? (
+                  <CheckCircle2 size={16} className="text-[#171717] dark:text-[#FFF21A]" />
+                ) : (
+                  <Circle size={16} className="text-[#A66BFF]" />
+                )}
+                <span className={`text-xs font-medium ${task.done ? "line-through opacity-75" : ""}`}>
+                  {task.text}
+                </span>
+              </div>
+              <span className="text-[10px] font-mono text-[#171717]/55 dark:text-white/55 hidden sm:inline">
+                {task.location}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   };
 
   return (
     <section
       id="projects"
       aria-label="Featured Projects and Portfolio Works"
-      className="relative overflow-hidden py-32 md:py-44 px-6 md:px-10 lg:px-20 bg-transparent border-t border-black/5 dark:border-white/5"
+      className="relative overflow-hidden py-28 md:py-40 px-6 md:px-10 lg:px-20 bg-transparent border-t border-[#171717]/8 dark:border-white/8"
     >
       <div className="max-w-7xl mx-auto relative z-10 w-full">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -181,8 +208,8 @@ export default function Projects() {
               viewport={{ once: true }}
               className="flex items-center gap-3"
             >
-              <div className="w-2.5 h-2.5 rounded-full bg-[#bf0039]" />
-              <span className="font-mono text-xs uppercase tracking-[0.35em] font-bold text-[#bf0039]">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#A66BFF]" />
+              <span className="font-mono text-xs uppercase tracking-[0.32em] font-bold text-[#171717] dark:text-[#FFF21A] bg-[#FFF21A] dark:bg-white/10 px-2.5 py-1 rounded">
                 03 // FEATURED PROJECTS
               </span>
             </motion.div>
@@ -194,21 +221,26 @@ export default function Projects() {
                 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight text-foreground"
               />
             </div>
+
+            <p className="mt-3 text-sm text-foreground/65 font-mono">
+              Click any project card to expand the full interactive case study.
+            </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2 glass-card p-2 rounded-2xl self-start md:self-auto shadow-xl">
+          {/* Category Filter Bar */}
+          <div className="flex flex-wrap gap-1.5 glass-card p-1.5 rounded-2xl self-start md:self-auto">
             {CATEGORIES.map((cat) => {
               const active = activeCategory === cat;
               return (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setActiveCategory(cat)}
                   data-cursor-text="FILTER"
-                  className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all duration-300 ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all duration-200 ${
                     active
-                      ? "bg-[#ffe880] text-black font-extrabold shadow-[0_0_20px_#ffe880]"
-                      : "text-foreground/60 hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5"
+                      ? "bg-[#171717] text-[#FFF21A] dark:bg-[#FFF21A] dark:text-[#171717] shadow-sm"
+                      : "text-foreground/65 hover:text-foreground hover:bg-[#171717]/5 dark:hover:bg-white/5"
                   }`}
                 >
                   {cat}
@@ -218,430 +250,33 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* ======================================================== */}
-        {/* INTERACTIVE BENTO GRID */}
-        {/* ======================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-          {/* ============================================== */}
-          {/* BENTO CARD 1: DAYFLOW ANDROID APP */}
-          {/* ============================================== */}
-          {(activeCategory === "All" || activeCategory === "Mobile & Android") && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              whileHover={{ y: -6 }}
-              className="md:col-span-12 lg:col-span-7 glass-card saas-shimmer rounded-[36px] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-[#bf0039] dark:hover:border-[#ffe880]/60 transition-all duration-500 shadow-2xl"
-            >
-              <div>
-                {/* Header Row */}
-                <div className="flex items-center justify-between gap-4 flex-wrap mb-6">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider border border-[#bf0039]/40 dark:border-[#ffe880]/40 bg-[#bf0039]/10 dark:bg-[#ffe880]/15 text-[#bf0039] dark:text-[#ffe880]">
-                      Android Application
-                    </span>
-                    <span className="text-xs font-mono text-foreground/40">{"// 2026"}</span>
-                  </div>
+        {/* Expandable Project Cards Grid */}
+        <LayoutGroup id="featured-projects-grid">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
+            {filteredProjects.map((project, index) => {
+              // Give the first 2 cards on All view a 3-column half-split and remaining 3 cards a 2-column trio on lg screens
+              const spanClass =
+                activeCategory === "All"
+                  ? index < 2
+                    ? "lg:col-span-3"
+                    : "lg:col-span-2"
+                  : "lg:col-span-3";
 
-                  <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-[#bf0039]/15 border border-[#bf0039]/40 text-[#bf0039] dark:text-[#ffe880] font-mono text-xs font-bold">
-                    <MapPin size={14} className="text-[#bf0039] animate-pulse" />
-                    <span>Location Triggers Active</span>
-                  </div>
-                </div>
-
-                {/* Title & Tagline */}
-                <h3 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight">
-                  DayFlow Android App
-                </h3>
-                <p className="mt-3 text-foreground/70 text-base leading-relaxed max-w-xl">
-                  Location-based habit tracker. Automatically brings up your habits when you enter specific places like the gym, library, or study desk!
-                </p>
-
-                {/* Live Interactive Task Widget Simulation */}
-                <div className="mt-8 p-5 rounded-2xl border border-black/10 dark:border-white/15 bg-black/5 dark:bg-black/50 backdrop-blur-2xl shadow-inner max-w-lg">
-                  <div className="flex items-center justify-between mb-3 text-xs font-mono text-foreground/50 border-b border-black/10 dark:border-white/10 pb-2">
-                    <span className="font-bold flex items-center gap-1.5 text-[#bf0039] dark:text-[#ffe880]">
-                      <Sparkles size={12} />
-                      GEOFENCE DETECTED HABITS
-                    </span>
-                    <span>
-                      {tasks.filter((t) => t.done).length}/{tasks.length} Checked
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    {tasks.map((task) => (
-                      <div
-                        key={task.id}
-                        onClick={() => toggleTask(task.id)}
-                        data-cursor-text="TOGGLE"
-                        className={`flex items-center justify-between p-3 rounded-xl border transition-all duration-300 cursor-pointer ${
-                          task.done
-                            ? "bg-[#ffe880]/20 border-[#ffe880]/50 text-foreground"
-                            : "bg-black/[0.02] dark:bg-white/[0.03] border-black/10 dark:border-white/10 text-foreground/60 hover:bg-black/5 dark:hover:bg-white/10"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          {task.done ? (
-                            <CheckCircle2 size={17} className="text-[#bf0039] dark:text-[#ffe880]" />
-                          ) : (
-                            <Circle size={17} className="text-foreground/30" />
-                          )}
-                          <span
-                            className={`text-xs font-medium ${
-                              task.done ? "line-through opacity-70" : ""
-                            }`}
-                          >
-                            {task.text}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono text-foreground/50 hidden sm:inline">
-                          {task.location}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Actions Row */}
-              <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-2">
-                  {["Android Studio", "Java", "Geofencing", "SQLite"].map((t) => (
-                    <span
-                      key={t}
-                      className="px-3 py-1 rounded-lg text-[11px] font-mono border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-foreground/70"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <MagneticWrapper range={30} actionFactor={0.25}>
-                    <button
-                      onClick={() => setSelectedProject(PROJECTS_DATA[0])}
-                      className="px-5 py-2.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 shadow-md bg-[#ffe880] text-black hover:bg-white"
-                    >
-                      View Details
-                    </button>
-                  </MagneticWrapper>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* ============================================== */}
-          {/* BENTO CARD 2: VISIONMATE AI */}
-          {/* ============================================== */}
-          {(activeCategory === "All" || activeCategory === "AI & Vision") && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              whileHover={{ y: -6 }}
-              className="md:col-span-12 lg:col-span-5 glass-card saas-shimmer rounded-[36px] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 transition-all duration-500 shadow-2xl"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="px-3.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider border border-[#bf0039]/40 bg-[#bf0039]/15 text-[#bf0039] dark:text-[#ffe880]">
-                    Assistive Computer Vision
-                  </span>
-                  <span className="text-xs font-mono text-foreground/40">{"// 2026"}</span>
-                </div>
-
-                <h3 className="text-3xl font-black text-foreground tracking-tight">
-                  VisionMate AI
-                </h3>
-                <p className="mt-3 text-foreground/70 text-sm leading-relaxed">
-                  Real-time object detection and audio narration empowering visually impaired individuals.
-                </p>
-
-                {/* Animated Real-Time Radar Scanner Viewport */}
-                <div className="mt-6 p-4 rounded-2xl border border-black/10 dark:border-white/15 bg-black/85 text-white backdrop-blur-2xl relative overflow-hidden h-44 flex flex-col justify-between shadow-inner">
-                  <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
-
-                  {/* Real-Time Scan Line */}
-                  <motion.div
-                    animate={{ y: [0, 150, 0] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute inset-x-0 h-[2px] bg-[#bf0039] shadow-[0_0_15px_#bf0039] pointer-events-none"
-                  />
-
-                  {/* Header in scanner */}
-                  <div className="relative z-10 flex justify-between items-center text-[10px] font-mono text-white/50">
-                    <span className="flex items-center gap-1 text-[#bf0039] font-bold">
-                      <Scan size={12} className="text-[#bf0039]" />
-                      OBJECT DETECTION FEED
-                    </span>
-                    <span className="flex items-center gap-1 text-green-400 font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                      ACTIVE
-                    </span>
-                  </div>
-
-                  {/* Detected Object Floating Chips */}
-                  <div className="relative z-10 flex flex-wrap gap-2">
-                    <motion.span
-                      animate={{ scale: [1, 1.05, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                      className="px-2.5 py-1 rounded-md bg-[#ffe880]/20 border border-[#ffe880]/50 text-[#ffe880] font-mono text-[10px] font-bold"
-                    >
-                      [ Obstacle: 0.9m ]
-                    </motion.span>
-                    <span className="px-2.5 py-1 rounded-md bg-[#bf0039]/20 border border-[#bf0039]/40 text-white/90 font-mono text-[10px]">
-                      [ Chair: 1.4m ]
-                    </span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white/80 font-mono text-[10px]">
-                      [ Doorway: 2.5m ]
-                    </span>
-                  </div>
-
-                  {/* Speech synthesis footer */}
-                  <div className="relative z-10 flex items-center gap-2 text-[10px] font-mono text-white/70">
-                    <Volume2 size={13} className="text-[#ffe880]" />
-                    <span className="italic truncate">&ldquo;Obstacle detected 0.9m ahead to your left&rdquo;</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
-                <span className="text-xs font-mono text-foreground/50">Python • Computer Vision • TTS</span>
-                <MagneticWrapper range={25} actionFactor={0.25}>
-                  <button
-                    onClick={() => setSelectedProject(PROJECTS_DATA[1])}
-                    data-cursor-text="VIEW"
-                    className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#bf0039] dark:text-[#ffe880] hover:underline transition-all"
-                  >
-                    <span>Details</span>
-                    <ArrowUpRight size={14} />
-                  </button>
-                </MagneticWrapper>
-              </div>
-            </motion.div>
-          )}
-
-          {/* ============================================== */}
-          {/* BENTO CARD 3: SRIJAIAGENCY ECOMMERCE (WORDPRESS) */}
-          {/* ============================================== */}
-          {(activeCategory === "All" || activeCategory === "Web & WordPress") && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ y: -6 }}
-              className="md:col-span-12 lg:col-span-6 glass-card saas-shimmer rounded-[36px] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 transition-all duration-500 shadow-2xl"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="px-3.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider border border-green-500/40 bg-green-500/10 text-green-400">
-                    Live Production Web Platform
-                  </span>
-                  <span className="text-xs font-mono text-foreground/40">{"// 2025"}</span>
-                </div>
-
-                <h3 className="text-3xl font-black text-foreground tracking-tight">
-                  SriJaiAgency
-                </h3>
-                <p className="mt-3 text-foreground/70 text-base leading-relaxed">
-                  Full-featured eCommerce website developed with WordPress. Catalog management, responsive storefront, and fast online shopping.
-                </p>
-
-                {/* eCommerce Storefront Live Preview Mockup */}
-                <div className="mt-6 p-5 rounded-2xl border border-black/10 dark:border-white/15 bg-black/5 dark:bg-black/50 backdrop-blur-xl flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-xl bg-green-500/20 border border-green-500/40 text-green-400">
-                      <ShoppingBag size={22} />
-                    </div>
-                    <div>
-                      <span className="font-mono text-xs font-bold text-foreground block">
-                        srijaiagency.in
-                      </span>
-                      <span className="font-mono text-[10px] text-foreground/50">
-                        WordPress • WooCommerce • Live Store
-                      </span>
-                    </div>
-                  </div>
-
-                  <a
-                    href="https://srijaiagency.in"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor-text="STORE"
-                    className="flex items-center gap-1.5 text-xs font-mono font-bold px-3.5 py-2 rounded-lg bg-green-500/15 text-green-400 border border-green-500/30 hover:bg-green-500/25 transition-all"
-                  >
-                    <span>Visit Store</span>
-                    <ExternalLink size={13} />
-                  </a>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
-                <span className="text-xs font-mono text-foreground/50">WordPress • WooCommerce • JS</span>
-                <MagneticWrapper range={25} actionFactor={0.25}>
-                  <button
-                    onClick={() => setSelectedProject(PROJECTS_DATA[2])}
-                    data-cursor-text="VIEW"
-                    className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#bf0039] dark:text-[#ffe880] hover:underline transition-all"
-                  >
-                    <span>Details</span>
-                    <ArrowUpRight size={14} />
-                  </button>
-                </MagneticWrapper>
-              </div>
-            </motion.div>
-          )}
-
-          {/* ============================================== */}
-          {/* BENTO CARD 4: AR FURNITURE APP (UNITY) */}
-          {/* ============================================== */}
-          {(activeCategory === "All" || activeCategory === "Game Dev & AR") && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              whileHover={{ y: -6 }}
-              className="md:col-span-12 lg:col-span-6 glass-card saas-shimmer rounded-[36px] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 transition-all duration-500 shadow-2xl"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="px-3.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider border border-[#ffe880]/40 bg-[#ffe880]/15 text-[#bf0039] dark:text-[#ffe880]">
-                    AR Furniture Visualizer
-                  </span>
-                  <span className="text-xs font-mono text-foreground/40">{"// 2026"}</span>
-                </div>
-
-                <h3 className="text-3xl font-black text-foreground tracking-tight">
-                  AR Furniture App
-                </h3>
-                <p className="mt-3 text-foreground/70 text-base leading-relaxed">
-                  Augmented reality furniture visualizer using Unity. Detects floor surfaces to preview 3D models at true 1:1 physical scale.
-                </p>
-
-                {/* AR Spatial Plane Detector Mockup */}
-                <div className="mt-6 p-5 rounded-2xl border border-black/10 dark:border-white/15 bg-black/5 dark:bg-black/50 backdrop-blur-xl flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                      className="p-3 rounded-xl bg-[#ffe880]/15 border border-[#ffe880]/40 text-[#bf0039] dark:text-[#ffe880]"
-                    >
-                      <Box size={22} />
-                    </motion.div>
-                    <div>
-                      <span className="font-mono text-xs font-bold text-foreground block">
-                        Surface Plane Locked
-                      </span>
-                      <span className="font-mono text-[10px] text-foreground/50">
-                        1:1 Scale Preview • Unity AR Foundation
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#ffe880] px-3 py-1 rounded-md bg-[#ffe880]/10 border border-[#ffe880]/30 font-bold">
-                    <span>IN DEV</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
-                <span className="text-xs font-mono text-foreground/50">Unity • AR Foundation • C# • Blender</span>
-                <MagneticWrapper range={25} actionFactor={0.25}>
-                  <button
-                    onClick={() => setSelectedProject(PROJECTS_DATA[3])}
-                    data-cursor-text="VIEW"
-                    className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#bf0039] dark:text-[#ffe880] hover:underline transition-all"
-                  >
-                    <span>Details</span>
-                    <ArrowUpRight size={14} />
-                  </button>
-                </MagneticWrapper>
-              </div>
-            </motion.div>
-          )}
-
-          {/* ============================================== */}
-          {/* BENTO CARD 5: TRACKSPHERE LOCATION TRACKER */}
-          {/* ============================================== */}
-          {(activeCategory === "All" || activeCategory === "Mobile & Android") && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              whileHover={{ y: -4 }}
-              className="md:col-span-12 glass-card saas-shimmer rounded-[36px] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-[#bf0039] dark:hover:border-[#ffe880]/50 transition-all duration-500 shadow-2xl"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="px-3.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider border border-[#bf0039]/40 bg-[#bf0039]/15 text-[#bf0039] dark:text-[#ffe880]">
-                    GPS Location Tracker
-                  </span>
-                  <span className="text-xs font-mono text-foreground/40">{"// 2025"}</span>
-                </div>
-
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                  <div>
-                    <h3 className="text-3xl font-black text-foreground tracking-tight">
-                      TrackSphere
-                    </h3>
-                    <p className="mt-2 text-foreground/70 text-base leading-relaxed max-w-2xl">
-                      Real-time location tracker designed for low-latency coordinate streaming, route telemetry, and geofence boundary monitoring.
-                    </p>
-                  </div>
-
-                  {/* Telemetry Indicator Widget */}
-                  <div className="p-4 rounded-2xl border border-black/10 dark:border-white/15 bg-black/5 dark:bg-black/50 backdrop-blur-xl flex items-center gap-4">
-                    <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-[#bf0039]/20 border border-[#bf0039]/40 text-[#bf0039]">
-                      <Radio size={20} className="animate-pulse" />
-                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#bf0039] rounded-full animate-ping" />
-                    </div>
-                    <div>
-                      <span className="font-mono text-xs font-bold text-foreground block">
-                        Live Telemetry Stream
-                      </span>
-                      <span className="font-mono text-[10px] text-foreground/50">
-                        Lat: 11.0168° N • Long: 76.9558° E
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-xs font-mono text-foreground/50">
-                  Java • Python • GPS Telemetry • Mapping APIs
-                </span>
-                <MagneticWrapper range={25} actionFactor={0.25}>
-                  <button
-                    onClick={() => setSelectedProject(PROJECTS_DATA[4])}
-                    data-cursor-text="VIEW"
-                    className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#bf0039] dark:text-[#ffe880] hover:underline transition-all"
-                  >
-                    <span>Details</span>
-                    <ArrowUpRight size={14} />
-                  </button>
-                </MagneticWrapper>
-              </div>
-            </motion.div>
-          )}
-        </div>
+              return (
+                <ExpandableProjectCard
+                  key={project.id}
+                  project={project}
+                  isOpen={openProjectId === project.id}
+                  onOpen={() => setOpenProjectId(project.id)}
+                  onClose={() => setOpenProjectId(null)}
+                  interactiveWidget={renderWidget(project.id)}
+                  featuredSpan={spanClass}
+                />
+              );
+            })}
+          </div>
+        </LayoutGroup>
       </div>
-
-      {/* Deep-Dive Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   );
 }

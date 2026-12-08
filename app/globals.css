@@ -8,6 +8,9 @@
   --color-background: var(--bg-main);
   --color-foreground: var(--fg-main);
   --color-accent: var(--accent-main);
+  --color-accent-yellow: #FFF21A;
+  --color-accent-dark: #171717;
+  --color-accent-violet: #A66BFF;
   --color-accent-crimson: var(--accent-secondary);
   --color-card-bg: var(--card-bg-main);
   --color-border-subtle: var(--border-subtle-main);
@@ -18,54 +21,56 @@
 }
 
 /* =====================================================
-   THEME TOKENS: Radiant Gold (#ffe880) & Ruby Crimson (#bf0039)
+   THEME TOKENS: Pure White Primary + #FFF21A, #171717, #A66BFF
    ===================================================== */
-:root, .dark {
-  --bg-main: #06070a;
-  --fg-main: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.7);
-  --text-dim: rgba(255, 255, 255, 0.4);
-  --accent-main: #ffe880;
-  --accent-secondary: #bf0039;
-  --card-bg-main: rgba(255, 255, 255, 0.04);
-  --border-subtle-main: rgba(255, 255, 255, 0.12);
-  --grid-line: rgba(255, 255, 255, 0.05);
-  --grid-glow-pt: rgba(255, 232, 128, 0.18);
-  --watermark-color: rgba(255, 255, 255, 0.04);
-  
-  /* Dark Glassmorphism Tokens */
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-border-hover: rgba(255, 232, 128, 0.45);
-  --glass-specular: rgba(255, 255, 255, 0.35);
-  --glass-inner-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 20px 0 rgba(255, 255, 255, 0.02);
-  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-  --glass-panel-bg: linear-gradient(145deg, rgba(14, 16, 24, 0.85) 0%, rgba(8, 10, 15, 0.9) 100%);
-  --saas-glow: rgba(255, 232, 128, 0.15);
+:root, .light {
+  --bg-main: #ffffff;
+  --bg-surface: #f7f7f9;
+  --fg-main: #171717;
+  --text-muted: #525252;
+  --text-dim: #737373;
+  --accent-main: #FFF21A;
+  --accent-secondary: #A66BFF;
+  --card-bg-main: #ffffff;
+  --border-subtle-main: rgba(23, 23, 23, 0.11);
+  --grid-line: rgba(23, 23, 23, 0.055);
+  --grid-glow-pt: rgba(166, 107, 255, 0.28);
+  --watermark-color: rgba(23, 23, 23, 0.04);
+
+  /* Crisp Architectural Surface Tokens */
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 248, 251, 0.92) 100%);
+  --glass-border: rgba(23, 23, 23, 0.11);
+  --glass-border-hover: rgba(166, 107, 255, 0.55);
+  --glass-specular: rgba(255, 255, 255, 1);
+  --glass-inner-glow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 18px 44px -12px rgba(23, 23, 23, 0.08), 0 4px 14px -4px rgba(23, 23, 23, 0.04);
+  --glass-panel-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 247, 250, 0.96) 100%);
+  --saas-glow: rgba(166, 107, 255, 0.14);
 }
 
-.light {
-  --bg-main: #edf2f7;
-  --fg-main: #0f172a;
-  --text-muted: #334155;
-  --text-dim: #64748b;
-  --accent-main: #bf0039;
-  --accent-secondary: #ffe880;
-  --card-bg-main: rgba(255, 255, 255, 0.85);
-  --border-subtle-main: rgba(15, 23, 42, 0.14);
-  --grid-line: rgba(15, 23, 42, 0.08);
-  --grid-glow-pt: rgba(191, 0, 57, 0.18);
-  --watermark-color: rgba(15, 23, 42, 0.045);
+.dark {
+  --bg-main: #171717;
+  --bg-surface: #1f1f1f;
+  --fg-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --text-dim: rgba(255, 255, 255, 0.48);
+  --accent-main: #FFF21A;
+  --accent-secondary: #A66BFF;
+  --card-bg-main: rgba(255, 255, 255, 0.04);
+  --border-subtle-main: rgba(255, 255, 255, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.055);
+  --grid-glow-pt: rgba(255, 242, 26, 0.22);
+  --watermark-color: rgba(255, 255, 255, 0.04);
 
-  /* Signature Frosted Liquid Glass Tokens (Neutral Grey Refraction & Specular Highlighting) */
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.65) 45%, rgba(226, 232, 240, 0.75) 100%);
-  --glass-border: rgba(203, 213, 225, 0.8);
-  --glass-border-hover: rgba(191, 0, 57, 0.45);
-  --glass-specular: rgba(255, 255, 255, 1);
-  --glass-inner-glow: inset 0 2px 1px 0 rgba(255, 255, 255, 1), inset 0 -1.5px 1px 0 rgba(148, 163, 184, 0.35), inset 1px 0 0 0 rgba(255, 255, 255, 0.8), inset -1px 0 0 0 rgba(255, 255, 255, 0.8);
-  --glass-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.12), 0 8px 18px -4px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.8);
-  --glass-panel-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.88) 100%);
-  --saas-glow: rgba(191, 0, 57, 0.12);
+  /* Carbon Dark Glassmorphism Tokens */
+  --glass-bg: linear-gradient(145deg, rgba(34, 34, 34, 0.9) 0%, rgba(24, 24, 24, 0.92) 100%);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-border-hover: rgba(255, 242, 26, 0.55);
+  --glass-specular: rgba(255, 255, 255, 0.2);
+  --glass-inner-glow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+  --glass-panel-bg: linear-gradient(145deg, rgba(29, 29, 29, 0.96) 0%, rgba(20, 20, 20, 0.98) 100%);
+  --saas-glow: rgba(166, 107, 255, 0.18);
 }
 
 /* =====================================================
@@ -84,26 +89,26 @@
    GLOBAL BACKGROUND GRID
    ===================================================== */
 .bg-grid-pattern {
-  background-size: 50px 50px;
-  background-image: 
+  background-size: 48px 48px;
+  background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
 }
 
 .bg-grid-glow {
-  background-size: 150px 150px;
-  background-image: 
+  background-size: 144px 144px;
+  background-image:
     radial-gradient(circle at 1px 1px, var(--grid-glow-pt) 1.5px, transparent 0);
 }
 
 /* =====================================================
-   PREMIUM LIQUID GLASS & GLASSMORPHISM UTILITIES
+   PREMIUM CARD & SURFACE UTILITIES
    ===================================================== */
 @layer utilities {
   .glass-card {
     background: var(--glass-bg);
-    backdrop-filter: blur(14px) saturate(180%);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow), var(--glass-inner-glow);
     transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -111,29 +116,33 @@
 
   .glass-card:hover {
     border-color: var(--glass-border-hover);
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.2), var(--glass-inner-glow);
+    box-shadow: 0 24px 56px -12px rgba(23, 23, 23, 0.14), var(--glass-inner-glow);
+  }
+
+  .dark .glass-card:hover {
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6), var(--glass-inner-glow);
   }
 
   .glass-panel {
     background: var(--glass-panel-bg);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow), var(--glass-inner-glow);
   }
 
   .glass-pill {
     background: var(--glass-bg);
-    backdrop-filter: blur(12px) saturate(160%);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
     border: 1px solid var(--glass-border);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), var(--glass-inner-glow);
+    box-shadow: 0 6px 18px rgba(23, 23, 23, 0.06), var(--glass-inner-glow);
   }
 
   .glass-frosted {
     background: var(--glass-panel-bg);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow), var(--glass-inner-glow);
   }
@@ -143,7 +152,7 @@
     background: var(--color-card-bg);
     border: 1px solid var(--color-border-subtle);
   }
-  
+
   .hover-glow {
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
@@ -172,13 +181,27 @@
     opacity: 1;
   }
 
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(166, 107, 255, 0.35);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(166, 107, 255, 0.65);
+  }
+
   .whitespace-nowrap {
     white-space: nowrap;
   }
 }
 
 /* =====================================================
-   SAAS MICRO-ANIMATIONS & KEYFRAMES
+   MICRO-ANIMATIONS & KEYFRAMES
    ===================================================== */
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px); }

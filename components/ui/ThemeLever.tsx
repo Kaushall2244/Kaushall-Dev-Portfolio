@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Sparkles } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../Global/ThemeProvider";
 import Magnetic from "./Magnetic";
 
@@ -19,11 +19,11 @@ export default function ThemeLever() {
   const isDark = theme === "dark";
 
   const triggerSparks = () => {
-    const colors = ["#ffe880", "#bf0039", "#ffd700", "#ff3366"];
+    const colors = ["#FFF21A", "#A66BFF", "#171717", "#FFFFFF"];
     const newSparks: Spark[] = Array.from({ length: 8 }).map((_, i) => ({
       id: Date.now() + i,
-      x: (Math.random() - 0.5) * 50,
-      y: (Math.random() - 0.5) * 50,
+      x: (Math.random() - 0.5) * 48,
+      y: (Math.random() - 0.5) * 48,
       color: colors[i % colors.length],
     }));
     setSparks(newSparks);
@@ -36,83 +36,64 @@ export default function ThemeLever() {
   };
 
   return (
-    <div className="fixed top-3.5 right-4 sm:top-5 sm:right-8 z-50 select-none pointer-events-auto">
+    <div className="fixed top-4 right-4 sm:top-5 sm:right-8 z-50 select-none pointer-events-auto">
       <Magnetic range={30} actionFactor={0.25}>
         <motion.button
+          type="button"
           onClick={handleToggle}
           data-cursor-text="THEME"
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.94 }}
-          className={`relative flex items-center justify-between w-16 h-8 sm:w-[72px] sm:h-9 px-1 rounded-full cursor-pointer transition-all duration-500 shadow-xl backdrop-blur-2xl border ${
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className={`relative flex items-center w-[68px] h-9 sm:w-[76px] sm:h-10 p-1 rounded-full cursor-pointer transition-all duration-300 shadow-lg backdrop-blur-2xl border ${
             isDark
-              ? "bg-[#090b12]/90 border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.25)] hover:border-[#ffe880]/60"
-              : "bg-white/85 border-slate-300 shadow-[0_8px_24px_rgba(15,23,42,0.12),inset_0_1.5px_1px_rgba(255,255,255,1)] hover:border-[#bf0039]"
+              ? "bg-[#171717]/95 border-[#FFF21A]/50 hover:border-[#FFF21A]"
+              : "bg-white/95 border-[#171717]/15 hover:border-[#A66BFF]"
           }`}
-          style={{ cursor: "none" }}
-          aria-label="Toggle Dark and Light Theme"
+          aria-label="Toggle Light and Dark Theme"
         >
-          {/* Subtle Background Glow Channel */}
-          <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none">
-            <div
-              className={`absolute inset-0 transition-opacity duration-500 ${
-                isDark
-                  ? "bg-gradient-to-r from-[#ffe880]/15 to-transparent opacity-40"
-                  : "bg-gradient-to-r from-transparent to-[#bf0039]/15 opacity-40"
-              }`}
-            />
+          {/* Background Slot Icons (always stay cleanly inside left/right halves) */}
+          <div className="relative z-10 flex items-center justify-between w-full h-full px-1.5 pointer-events-none">
+            <div className="flex items-center justify-center w-6 h-6">
+              <Sun
+                size={13}
+                className={`transition-opacity duration-200 ${
+                  isDark ? "text-white/40 opacity-100" : "opacity-0"
+                }`}
+              />
+            </div>
+            <div className="flex items-center justify-center w-6 h-6">
+              <Moon
+                size={13}
+                className={`transition-opacity duration-200 ${
+                  isDark ? "opacity-0" : "text-[#171717]/40 opacity-100"
+                }`}
+              />
+            </div>
           </div>
 
-          {/* Left Icon: Dark Moon */}
-          <div className="relative z-10 flex items-center justify-center w-6 h-6">
-            <Moon
-              size={13}
-              className={`transition-colors duration-300 ${
-                isDark ? "text-[#ffe880] drop-shadow-[0_0_6px_#ffe880]" : "text-slate-400"
-              }`}
-            />
-          </div>
-
-          {/* Right Icon: Light Sun */}
-          <div className="relative z-10 flex items-center justify-center w-6 h-6">
-            <Sun
-              size={13}
-              className={`transition-colors duration-300 ${
-                !isDark ? "text-[#bf0039] drop-shadow-[0_0_6px_rgba(191,0,57,0.5)]" : "text-white/30"
-              }`}
-            />
-          </div>
-
-          {/* Gliding Tactile Switch Thumb */}
-          <motion.div
-            layout
-            animate={{
-              x: isDark ? 0 : 32,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 500,
-              damping: 30,
-              mass: 0.6,
-            }}
-            className={`absolute top-1 left-1 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shadow-md transition-colors duration-300 ${
-              isDark
-                ? "bg-[#181b26] border border-white/20 shadow-[0_2px_8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.4)]"
-                : "bg-white border border-slate-200 shadow-[0_2px_8px_rgba(15,23,42,0.15),inset_0_1px_1px_rgba(255,255,255,1)]"
+          {/* Gliding Tactile Thumb with Centered Active Icon */}
+          <div
+            className={`absolute inset-1 flex items-center pointer-events-none ${
+              isDark ? "justify-end" : "justify-start"
             }`}
           >
-            {/* Center Active Jewel Dot */}
             <motion.div
-              animate={{
-                scale: [1, 1.15, 1],
+              layout
+              transition={{
+                type: "spring",
+                stiffness: 500,
+                damping: 32,
+                mass: 0.6,
               }}
-              transition={{ repeat: Infinity, duration: 3 }}
-              className={`w-2 h-2 rounded-full ${
+              className={`relative z-20 h-full aspect-square rounded-full flex items-center justify-center shadow-md transition-colors duration-300 ${
                 isDark
-                  ? "bg-[#ffe880] shadow-[0_0_8px_#ffe880]"
-                  : "bg-[#bf0039] shadow-[0_0_8px_#bf0039]"
+                  ? "bg-[#262626] border border-[#FFF21A]/60 text-[#FFF21A]"
+                  : "bg-[#FFF21A] border border-[#171717]/20 text-[#171717]"
               }`}
-            />
-          </motion.div>
+            >
+              {isDark ? <Moon size={13} strokeWidth={2.4} /> : <Sun size={13} strokeWidth={2.4} />}
+            </motion.div>
+          </div>
 
           {/* Micro Spark Burst FX */}
           <AnimatePresence>
@@ -128,10 +109,9 @@ export default function ThemeLever() {
                 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
-                className="absolute pointer-events-none rounded-full w-1 h-1"
+                className="absolute pointer-events-none rounded-full w-1.5 h-1.5 z-30"
                 style={{
                   backgroundColor: spark.color,
-                  boxShadow: `0 0 6px ${spark.color}`,
                   top: "50%",
                   left: "50%",
                 }}

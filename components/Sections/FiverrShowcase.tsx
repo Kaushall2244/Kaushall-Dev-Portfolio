@@ -111,8 +111,8 @@ export default function FiverrShowcase() {
               viewport={{ once: true }}
               className="flex items-center gap-3"
             >
-              <div className="w-2.5 h-2.5 rounded-full bg-[#ffe880]" />
-              <span className="font-mono text-xs uppercase tracking-[0.35em] font-bold text-[#bf0039] dark:text-[#ffe880]">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#A66BFF]" />
+              <span className="font-mono text-xs uppercase tracking-[0.35em] font-bold text-[#171717] dark:text-[#FFF21A] bg-[#FFF21A] dark:bg-white/10 px-2.5 py-1 rounded">
                 06 // FREELANCE SERVICES
               </span>
             </motion.div>
@@ -155,25 +155,25 @@ export default function FiverrShowcase() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="glass-card saas-shimmer rounded-[32px] p-7 sm:p-8 flex flex-col justify-between group hover:border-[#bf0039] dark:hover:border-[#ffe880]/60 transition-all duration-300 shadow-xl"
+                className="glass-card saas-shimmer rounded-[32px] p-7 sm:p-8 flex flex-col justify-between group hover:border-[#A66BFF] dark:hover:border-[#FFF21A]/60 transition-all duration-300 shadow-xl"
               >
                 <div>
                   {/* Card Header */}
                   <div className="flex items-center justify-between gap-4 mb-4">
-                    <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 text-[#bf0039] dark:text-[#ffe880] border border-black/10 dark:border-white/10 group-hover:bg-[#ffe880]/15 transition-colors">
+                    <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 text-[#171717] dark:text-[#FFF21A] border border-black/10 dark:border-white/10 group-hover:bg-[#FFF21A]/20 transition-colors">
                       <Icon size={20} />
                     </div>
 
-                    <span className="px-3 py-1 rounded-full text-[10px] font-mono border border-[#ffe880]/30 bg-[#ffe880]/10 text-[#ffe880] font-bold">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-mono border border-[#171717]/15 bg-[#FFF21A] text-[#171717] font-bold">
                       {gig.tag}
                     </span>
                   </div>
 
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#bf0039] dark:text-[#ffe880] font-bold block mb-1">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#6E34D9] dark:text-[#A66BFF] font-bold block mb-1">
                     {gig.category}
                   </span>
 
-                  <h3 className="font-display font-black text-2xl text-foreground group-hover:text-[#ffe880] transition-colors">
+                  <h3 className="font-display font-black text-2xl text-foreground group-hover:text-[#6E34D9] dark:group-hover:text-[#FFF21A] transition-colors">
                     {gig.title}
                   </h3>
 
@@ -188,7 +188,7 @@ export default function FiverrShowcase() {
                         key={h}
                         className="flex items-center gap-1.5 text-xs font-mono text-foreground/80"
                       >
-                        <CheckCircle2 size={13} className="text-[#ffe880]" />
+                        <CheckCircle2 size={13} className="text-[#A66BFF]" />
                         <span>{h}</span>
                       </div>
                     ))}
@@ -198,7 +198,7 @@ export default function FiverrShowcase() {
                 {/* Gig Footer */}
                 <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
                   <span className="text-xs font-mono text-foreground/60 flex items-center gap-1.5">
-                    <Clock size={13} className="text-[#ffe880]" />
+                    <Clock size={13} className="text-[#A66BFF]" />
                     <span>{gig.delivery}</span>
                   </span>
 
@@ -208,7 +208,7 @@ export default function FiverrShowcase() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor-text="ORDER"
-                      className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#bf0039] dark:text-[#ffe880] hover:underline"
+                      className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#171717] dark:text-[#FFF21A] hover:underline"
                     >
                       <span>Inquire Gig</span>
                       <ArrowUpRight size={14} />
@@ -232,7 +232,7 @@ export default function FiverrShowcase() {
               const MetricIcon = metric.icon;
               return (
                 <div key={i} className="flex items-start gap-4">
-                  <div className="p-3 rounded-2xl bg-[#ffe880]/15 border border-[#ffe880]/30 text-[#ffe880] shrink-0">
+                  <div className="p-3 rounded-2xl bg-[#FFF21A] text-[#171717] shrink-0">
                     <MetricIcon size={20} />
                   </div>
                   <div>
@@ -251,7 +251,7 @@ export default function FiverrShowcase() {
           {/* Action Row */}
           <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs font-mono text-foreground/70">
-              <MessageCircle size={15} className="text-[#ffe880]" />
+              <MessageCircle size={15} className="text-[#A66BFF]" />
               <span>Custom packages and milestones available for every project scale.</span>
             </div>
 
@@ -260,7 +260,7 @@ export default function FiverrShowcase() {
                 href="https://www.fiverr.com/sellers/kaushall_dev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-[#ffe880] text-black shadow-md hover:bg-white transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-[#171717] text-[#FFF21A] shadow-md hover:bg-[#A66BFF] hover:text-white transition-all"
               >
                 <span>Hire on Fiverr</span>
                 <ExternalLink size={14} />

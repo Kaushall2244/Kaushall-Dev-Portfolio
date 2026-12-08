@@ -46,7 +46,7 @@ export default function Magnetic({ children, range = 60, actionFactor = 0.35 }: 
       onMouseLeave={handleMouseLeave}
       animate={{ x: position.x, y: position.y }}
       transition={{ type: "spring", stiffness: 160, damping: 12, mass: 0.2 }}
-      className="inline-block"
+      className="inline-flex items-center"
     >
       {children}
     </motion.div>

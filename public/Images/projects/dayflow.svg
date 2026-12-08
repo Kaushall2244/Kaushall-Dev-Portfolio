@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#171717"/>
+  <!-- Grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M160 0V450M320 0V450M480 0V450M640 0V450"/>
+  </g>
+  <!-- Ambient Glows -->
+  <circle cx="240" cy="225" r="170" fill="#A66BFF" fill-opacity="0.14"/>
+  <circle cx="580" cy="140" r="140" fill="#FFF21A" fill-opacity="0.1"/>
+  <!-- Geofence Radar Rings -->
+  <circle cx="250" cy="235" r="145" stroke="#A66BFF" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="250" cy="235" r="95" stroke="#FFF21A" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="250" cy="235" r="45" fill="#FFF21A" fill-opacity="0.14" stroke="#FFF21A" stroke-width="2"/>
+  <!-- Location Pin -->
+  <path d="M250 198C236 198 225 209 225 223C225 241 250 268 250 268C250 268 275 241 275 223C275 209 264 198 250 198Z" fill="#FFF21A"/>
+  <circle cx="250" cy="223" r="9" fill="#171717"/>
+  <!-- Habit UI Card -->
+  <rect x="410" y="75" width="320" height="300" rx="22" fill="#FFFFFF"/>
+  <rect x="410" y="75" width="320" height="58" rx="22" fill="#232323"/>
+  <rect x="410" y="110" width="320" height="23" fill="#232323"/>
+  <circle cx="442" cy="104" r="7" fill="#FFF21A"/>
+  <rect x="460" y="98" width="128" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="646" y="95" width="60" height="18" rx="9" fill="#A66BFF"/>
+  <!-- Task Rows -->
+  <rect x="434" y="156" width="272" height="54" rx="12" fill="#FFF21A" fill-opacity="0.28" stroke="#171717" stroke-opacity="0.12"/>
+  <circle cx="460" cy="183" r="10" fill="#171717"/>
+  <path d="M455 183L459 187L466 179" stroke="#FFF21A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="482" y="173" width="142" height="10" rx="5" fill="#171717"/>
+  <rect x="482" y="189" width="84" height="7" rx="3.5" fill="#171717" fill-opacity="0.45"/>
+
+  <rect x="434" y="224" width="272" height="54" rx="12" fill="#F4F4F6" stroke="#171717" stroke-opacity="0.08"/>
+  <circle cx="460" cy="251" r="10" fill="#A66BFF"/>
+  <path d="M455 251L459 255L466 247" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="482" y="241" width="156" height="10" rx="5" fill="#171717"/>
+  <rect x="482" y="257" width="96" height="7" rx="3.5" fill="#171717" fill-opacity="0.45"/>
+
+  <rect x="434" y="292" width="272" height="54" rx="12" fill="#F4F4F6" stroke="#A66BFF" stroke-width="1.5"/>
+  <circle cx="460" cy="319" r="9" stroke="#171717" stroke-opacity="0.3" stroke-width="2"/>
+  <rect x="482" y="309" width="132" height="10" rx="5" fill="#171717"/>
+  <rect x="482" y="325" width="76" height="7" rx="3.5" fill="#A66BFF"/>
+  <!-- Label Pill -->
+  <rect x="70" y="366" width="174" height="32" rx="16" fill="#232323" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <circle cx="90" cy="382" r="5" fill="#FFF21A"/>
+  <rect x="104" y="378" width="118" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.8"/>
+</svg>

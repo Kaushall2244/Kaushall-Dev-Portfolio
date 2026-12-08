@@ -12,25 +12,10 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const THEME_STORAGE_KEY = "kaushall_theme_v2";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // 1. Initial theme load from localStorage or class
-    const savedTheme = localStorage.getItem("theme_mode") as Theme | null;
-    if (savedTheme === "light" || savedTheme === "dark") {
-      setThemeState(savedTheme);
-      applyThemeClass(savedTheme);
-    } else {
-      const isSystemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initial: Theme = isSystemDark ? "dark" : "dark"; // default to cinematic dark
-      setThemeState(initial);
-      applyThemeClass(initial);
-    }
-    setMounted(true);
-  }, []);
+  const [theme, setThemeState] = useState<Theme>("light");
 
   const applyThemeClass = (targetTheme: Theme) => {
     const root = document.documentElement;
@@ -43,21 +28,33 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  useEffect(() => {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setThemeState(savedTheme);
+      applyThemeClass(savedTheme);
+    } else {
+      setThemeState("light");
+      applyThemeClass("light");
+    }
+  }, []);
+
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
     applyThemeClass(newTheme);
-    localStorage.setItem("theme_mode", newTheme);
+    localStorage.setItem(THEME_STORAGE_KEY, newTheme);
   };
 
-  // Synthesized mechanical lever switch audio using Web Audio API (zero external assets needed)
+  // Synthesized mechanical lever switch audio using Web Audio API
   const playLeverSound = () => {
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
 
-      // 1. Heavy mechanical clack / impact (Noise burst with bandpass)
       const bufferSize = ctx.sampleRate * 0.05;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const output = buffer.getChannelData(0);
@@ -81,7 +78,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       noiseGain.connect(ctx.destination);
       noise.start(now);
 
-      // 2. Resonant metallic latch ring / snap
       const osc = ctx.createOscillator();
       const oscGain = ctx.createGain();
       osc.type = "sine";
@@ -96,7 +92,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       osc.start(now);
       osc.stop(now + 0.08);
     } catch {
-      // AudioContext might be blocked or unsupported; silent fallback
+      // AudioContext might be blocked or unsupported
     }
   };
 
